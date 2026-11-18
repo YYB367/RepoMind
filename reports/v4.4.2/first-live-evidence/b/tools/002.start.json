@@ -1,0 +1,10 @@
+{
+  "arguments": [
+    "src/pagination.py",
+    1,
+    120
+  ],
+  "at": "2026-11-18T06:37:21.154098+00:00",
+  "keywords": {},
+  "tool": "read_file"
+}

@@ -1,0 +1,20 @@
+{
+  "archived_blank_replay": [
+    26,
+    27
+  ],
+  "distinct_passed": 620,
+  "docker_simulation": [
+    27,
+    27
+  ],
+  "first_docker_probe": "failed; engine pipe absent",
+  "focused_with_archive": 5,
+  "manifest_sha256": "270e69fa2883c5530426fa4c47567220beab5bc5dc8e74cff7a57d44a88bac69",
+  "pytest_full": 619,
+  "real_effect": "not_measured",
+  "real_requests": 0,
+  "review_sha256": "82397d94d705a04ab64a32163461c03a2d4b7a45bbc0f0ca77f256d2eb16baa0",
+  "stage_goal": "V4.4.2 independent paired trial, offline validation and frozen inputs before approval",
+  "status": "awaiting_authorization"
+}

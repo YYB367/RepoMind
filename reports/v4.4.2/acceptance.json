@@ -1,0 +1,41 @@
+{
+  "amount_billed": null,
+  "approval": "User explicitly authorized the reviewed single pair before execution",
+  "approved_review_sha256": "82397d94d705a04ab64a32163461c03a2d4b7a45bbc0f0ca77f256d2eb16baa0",
+  "archived_files": 71,
+  "arms": [
+    {
+      "cached_input_tokens": 2048,
+      "checks_passed": 27,
+      "checks_total": 27,
+      "elapsed_seconds": 8.35999999998603,
+      "input_tokens": 3204,
+      "name": "without_memory",
+      "output_tokens": 364,
+      "status": "invalid_model_actions",
+      "strict_success": 0,
+      "total_tokens": 3568
+    },
+    {
+      "cached_input_tokens": 2816,
+      "checks_passed": 27,
+      "checks_total": 27,
+      "elapsed_seconds": 8.062999999965541,
+      "input_tokens": 3823,
+      "name": "with_memory",
+      "output_tokens": 361,
+      "status": "invalid_model_actions",
+      "strict_success": 0,
+      "total_tokens": 4184
+    }
+  ],
+  "default_policy": "reference",
+  "difference_with_minus_without": 616,
+  "effect_direction": "decreased",
+  "model_requests": 6,
+  "offline_evidence": "preflight.json",
+  "paired_evidence_complete": true,
+  "run": "pair-079d6817abcd",
+  "stage_goal": "V4.4.2 real independent paired memory comparison",
+  "total_tokens": 7752
+}
