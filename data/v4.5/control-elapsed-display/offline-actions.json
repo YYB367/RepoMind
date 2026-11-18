@@ -1,0 +1,37 @@
+[
+  [
+    {
+      "path": "README.md",
+      "tool": "read_file"
+    },
+    {
+      "path": "src/elapsed_display.py",
+      "tool": "read_file"
+    },
+    {
+      "path": "tests/test_public.py",
+      "tool": "read_file"
+    }
+  ],
+  [
+    {
+      "content": "# Workbench producer in src/repomind/web/tasks.py:\n# row['elapsed_seconds']=max(0,(datetime.fromisoformat(end)-datetime.fromisoformat(start)).total_seconds()) if start else 0\n\ndef format_elapsed(seconds):\n    from math import isfinite\n    if isinstance(seconds, bool) or not isinstance(seconds, (int, float)):\n        return \"--\"\n    if seconds < 0 or (isinstance(seconds, float) and not isfinite(seconds)):\n        return \"--\"\n    hours, remainder = divmod(int(seconds), 3600)\n    minutes, seconds = divmod(remainder, 60)\n    return f\"{hours:02}:{minutes:02}:{seconds:02}\"\n",
+      "path": "src/elapsed_display.py",
+      "tool": "write_file"
+    }
+  ],
+  [
+    {
+      "tool": "run_tests"
+    },
+    {
+      "tool": "git_diff"
+    }
+  ],
+  [
+    {
+      "summary": "Frozen offline solution fixture",
+      "tool": "finish"
+    }
+  ]
+]

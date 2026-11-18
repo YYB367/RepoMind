@@ -1,0 +1,636 @@
+{
+  "actual_cost": null,
+  "actual_tokens": null,
+  "approved_review_sha256": null,
+  "arms": [
+    {
+      "acceptance": {
+        "cleanup_verified": true,
+        "container_name": "repomind-v2-cc3ab3a5a9e646c383dd6597bba3e239",
+        "elapsed_seconds": 1.0975435000145808,
+        "execution_error": null,
+        "exit_code": 0,
+        "expected_count": 6,
+        "infrastructure_error": false,
+        "judge_visible_to_agent": false,
+        "limit_reason": null,
+        "passed": true,
+        "stdout": "......                                                                   [100%]\n6 passed in 0.05s\n\nREPOMIND_RESULT {\"collected\": 6, \"errors\": 0, \"exit_code\": 0, \"failed\": 0, \"passed\": 6, \"skipped\": 0}\n",
+        "test_report": {
+          "collected": 6,
+          "errors": 0,
+          "exit_code": 0,
+          "failed": 0,
+          "passed": 6,
+          "skipped": 0
+        }
+      },
+      "agent_elapsed_seconds": 2.1199214999796823,
+      "cached_input_tokens": null,
+      "checks_passed": 9,
+      "checks_total": 9,
+      "claim": {
+        "is_model_claim": false,
+        "speaker": "fixture",
+        "text": "Frozen offline solution fixture"
+      },
+      "cleanup": [
+        {
+          "name": "repomind-v2-0fa631636f1d4f2780e1f0e4d9cea716",
+          "verified": true
+        },
+        {
+          "name": "repomind-v2-702c0a4e590e4f0597636d6be7644f5e",
+          "verified": true
+        },
+        {
+          "name": "repomind-v2-cc3ab3a5a9e646c383dd6597bba3e239",
+          "verified": true
+        }
+      ],
+      "commands": [
+        {
+          "exit_code": null,
+          "output": "",
+          "path": "README.md",
+          "status": "ok",
+          "tool": "read_file"
+        },
+        {
+          "exit_code": null,
+          "output": "",
+          "path": "src/delivery_history.py",
+          "status": "ok",
+          "tool": "read_file"
+        },
+        {
+          "exit_code": null,
+          "output": "",
+          "path": "tests/test_public.py",
+          "status": "ok",
+          "tool": "read_file"
+        },
+        {
+          "exit_code": null,
+          "output": "",
+          "path": "src/delivery_history.py",
+          "status": "ok",
+          "tool": "write_file"
+        },
+        {
+          "exit_code": 0,
+          "output": "...                                                                      [100%]\n3 passed in 0.08s\n\nREPOMIND_RESULT {\"collected\": 3, \"errors\": 0, \"exit_code\": 0, \"failed\": 0, \"passed\": 3, \"skipped\": 0}\n",
+          "path": null,
+          "status": "ok",
+          "tool": "run_tests"
+        },
+        {
+          "exit_code": null,
+          "output": "",
+          "path": null,
+          "status": "ok",
+          "tool": "git_diff"
+        },
+        {
+          "exit_code": null,
+          "output": "",
+          "path": null,
+          "status": "ok",
+          "tool": "finish"
+        }
+      ],
+      "correction_attempted": false,
+      "diff": "diff --git a/src/delivery_history.py b/src/delivery_history.py\nindex 45df020..42b02c9 100644\n--- a/src/delivery_history.py\n+++ b/src/delivery_history.py\n@@ -1,2 +1,11 @@\n def accepted_session_ids(rows):\n-    raise NotImplementedError\n+    if not isinstance(rows, list):\n+        return []\n+    ids = []\n+    for row in rows:\n+        if not isinstance(row, dict) or row.get(\"mode\") != \"codex_exec_wrapper\":\n+            continue\n+        session = row.get(\"session_id\")\n+        if isinstance(session, str) and (session := session.strip()) and session not in ids:\n+            ids.append(session)\n+    return ids\n",
+      "elapsed_seconds": 6.64000000001397,
+      "evidence_incomplete": false,
+      "final_public": {
+        "cleanup_verified": true,
+        "container_name": "repomind-v2-702c0a4e590e4f0597636d6be7644f5e",
+        "elapsed_seconds": 1.1338836000068113,
+        "execution_error": null,
+        "exit_code": 0,
+        "expected_count": 3,
+        "infrastructure_error": false,
+        "judge_visible_to_agent": null,
+        "limit_reason": null,
+        "passed": true,
+        "stdout": "...                                                                      [100%]\n3 passed in 0.08s\n\nREPOMIND_RESULT {\"collected\": 3, \"errors\": 0, \"exit_code\": 0, \"failed\": 0, \"passed\": 3, \"skipped\": 0}\n",
+        "test_report": {
+          "collected": 3,
+          "errors": 0,
+          "exit_code": 0,
+          "failed": 0,
+          "passed": 3,
+          "skipped": 0
+        }
+      },
+      "infrastructure_error": false,
+      "initial_code_hashes": {
+        "README.md": "755a8ab2e2c4826ee7a06584603d148d505817f073e50a1db459e3b95587f6c4",
+        "src/delivery_history.py": "4a4760b1e5f44311d301d87792707f679b384b4b0d9cdb996a381c5532902a6b",
+        "tests/test_public.py": "23d648b43d08413ada698e9e230cd4f53ab0729e90f821f1bd030cfe21ba3ee6"
+      },
+      "input_tokens": null,
+      "memory_bytes": 13,
+      "memory_input": [],
+      "model_requests": 0,
+      "money": null,
+      "name": "without_memory",
+      "observed": {
+        "causal_memory_use": "读写、检查和自述无法证明模型内部如何使用记忆。",
+        "changed_files": [
+          "src/delivery_history.py"
+        ],
+        "source_reads": [
+          "README.md",
+          "src/delivery_history.py",
+          "tests/test_public.py"
+        ]
+      },
+      "output_tokens": null,
+      "protected_files_intact": true,
+      "request_records": [
+        {
+          "at": "2026-11-18T09:40:55.949284+00:00",
+          "elapsed_seconds": 6.720004603266716e-05,
+          "error_type": null,
+          "finish_reason": "stop",
+          "raw_response": "{\"actions\": [{\"path\": \"README.md\", \"tool\": \"read_file\"}, {\"path\": \"src/delivery_history.py\", \"tool\": \"read_file\"}, {\"path\": \"tests/test_public.py\", \"tool\": \"read_file\"}]}",
+          "request_number": 1,
+          "request_payload_sha256": "b9bd967a3c71c6238dfced796f33a3d527e6fdedf4202ceb4ab53f2ba554e47f",
+          "resolved_model": "simulation-no-model",
+          "response_id": null,
+          "system_fingerprint": null,
+          "usage": {
+            "cached_input_tokens": null,
+            "complete": false,
+            "input_tokens": null,
+            "output_tokens": null,
+            "raw": {},
+            "total_tokens": null
+          }
+        },
+        {
+          "at": "2026-11-18T09:40:56.019738+00:00",
+          "elapsed_seconds": 7.050007116049528e-05,
+          "error_type": null,
+          "finish_reason": "stop",
+          "raw_response": "{\"actions\": [{\"content\": \"def accepted_session_ids(rows):\\n    if not isinstance(rows, list):\\n        return []\\n    ids = []\\n    for row in rows:\\n        if not isinstance(row, dict) or row.get(\\\"mode\\\") != \\\"codex_exec_wrapper\\\":\\n            continue\\n        session = row.get(\\\"session_id\\\")\\n        if isinstance(session, str) and (session := session.strip()) and session not in ids:\\n            ids.append(session)\\n    return ids\\n\", \"path\": \"src/delivery_history.py\", \"tool\": \"write_file\"}]}",
+          "request_number": 2,
+          "request_payload_sha256": "3cf09da31afc9f6ff75753d3816423e29a7ba478470ac31dddebd851a2c84e90",
+          "resolved_model": "simulation-no-model",
+          "response_id": null,
+          "system_fingerprint": null,
+          "usage": {
+            "cached_input_tokens": null,
+            "complete": false,
+            "input_tokens": null,
+            "output_tokens": null,
+            "raw": {},
+            "total_tokens": null
+          }
+        },
+        {
+          "at": "2026-11-18T09:40:56.066905+00:00",
+          "elapsed_seconds": 5.530007183551788e-05,
+          "error_type": null,
+          "finish_reason": "stop",
+          "raw_response": "{\"actions\": [{\"tool\": \"run_tests\"}, {\"tool\": \"git_diff\"}]}",
+          "request_number": 3,
+          "request_payload_sha256": "4220ca8ad5a2cda0ea0ecdcd7a607f884918fe80a98ba49ed9bc1654c56f124f",
+          "resolved_model": "simulation-no-model",
+          "response_id": null,
+          "system_fingerprint": null,
+          "usage": {
+            "cached_input_tokens": null,
+            "complete": false,
+            "input_tokens": null,
+            "output_tokens": null,
+            "raw": {},
+            "total_tokens": null
+          }
+        },
+        {
+          "at": "2026-11-18T09:40:58.030101+00:00",
+          "elapsed_seconds": 5.489995237439871e-05,
+          "error_type": null,
+          "finish_reason": "stop",
+          "raw_response": "{\"actions\": [{\"summary\": \"Frozen offline solution fixture\", \"tool\": \"finish\"}]}",
+          "request_number": 4,
+          "request_payload_sha256": "15826cd0178973e239440c34121eeaf37ef4dc6c660eadf8c087e86ec3c1c8de",
+          "resolved_model": "simulation-no-model",
+          "response_id": null,
+          "system_fingerprint": null,
+          "usage": {
+            "cached_input_tokens": null,
+            "complete": false,
+            "input_tokens": null,
+            "output_tokens": null,
+            "raw": {},
+            "total_tokens": null
+          }
+        }
+      ],
+      "resolved_models": [
+        "simulation-no-model"
+      ],
+      "simulated_requests": 4,
+      "status": "finished",
+      "stop_reason": null,
+      "strict_success": 1,
+      "supervision_status": "exited",
+      "system_fingerprints": [],
+      "total_tokens": null,
+      "usage_complete": false
+    },
+    {
+      "acceptance": {
+        "cleanup_verified": true,
+        "container_name": "repomind-v2-d054198e1d7c4acba6c96b25c182a52a",
+        "elapsed_seconds": 1.053588300012052,
+        "execution_error": null,
+        "exit_code": 0,
+        "expected_count": 6,
+        "infrastructure_error": false,
+        "judge_visible_to_agent": false,
+        "limit_reason": null,
+        "passed": true,
+        "stdout": "......                                                                   [100%]\n6 passed in 0.04s\n\nREPOMIND_RESULT {\"collected\": 6, \"errors\": 0, \"exit_code\": 0, \"failed\": 0, \"passed\": 6, \"skipped\": 0}\n",
+        "test_report": {
+          "collected": 6,
+          "errors": 0,
+          "exit_code": 0,
+          "failed": 0,
+          "passed": 6,
+          "skipped": 0
+        }
+      },
+      "agent_elapsed_seconds": 2.17083819990512,
+      "cached_input_tokens": null,
+      "checks_passed": 9,
+      "checks_total": 9,
+      "claim": {
+        "is_model_claim": false,
+        "speaker": "fixture",
+        "text": "Frozen offline solution fixture"
+      },
+      "cleanup": [
+        {
+          "name": "repomind-v2-5513559e034d49358df47fa280417378",
+          "verified": true
+        },
+        {
+          "name": "repomind-v2-d054198e1d7c4acba6c96b25c182a52a",
+          "verified": true
+        },
+        {
+          "name": "repomind-v2-d7956a97df214a2497de614ec4d81b55",
+          "verified": true
+        }
+      ],
+      "commands": [
+        {
+          "exit_code": null,
+          "output": "",
+          "path": "README.md",
+          "status": "ok",
+          "tool": "read_file"
+        },
+        {
+          "exit_code": null,
+          "output": "",
+          "path": "src/delivery_history.py",
+          "status": "ok",
+          "tool": "read_file"
+        },
+        {
+          "exit_code": null,
+          "output": "",
+          "path": "tests/test_public.py",
+          "status": "ok",
+          "tool": "read_file"
+        },
+        {
+          "exit_code": null,
+          "output": "",
+          "path": "src/delivery_history.py",
+          "status": "ok",
+          "tool": "write_file"
+        },
+        {
+          "exit_code": 0,
+          "output": "...                                                                      [100%]\n3 passed in 0.07s\n\nREPOMIND_RESULT {\"collected\": 3, \"errors\": 0, \"exit_code\": 0, \"failed\": 0, \"passed\": 3, \"skipped\": 0}\n",
+          "path": null,
+          "status": "ok",
+          "tool": "run_tests"
+        },
+        {
+          "exit_code": null,
+          "output": "",
+          "path": null,
+          "status": "ok",
+          "tool": "git_diff"
+        },
+        {
+          "exit_code": null,
+          "output": "",
+          "path": null,
+          "status": "ok",
+          "tool": "finish"
+        }
+      ],
+      "correction_attempted": false,
+      "diff": "diff --git a/src/delivery_history.py b/src/delivery_history.py\nindex 45df020..42b02c9 100644\n--- a/src/delivery_history.py\n+++ b/src/delivery_history.py\n@@ -1,2 +1,11 @@\n def accepted_session_ids(rows):\n-    raise NotImplementedError\n+    if not isinstance(rows, list):\n+        return []\n+    ids = []\n+    for row in rows:\n+        if not isinstance(row, dict) or row.get(\"mode\") != \"codex_exec_wrapper\":\n+            continue\n+        session = row.get(\"session_id\")\n+        if isinstance(session, str) and (session := session.strip()) and session not in ids:\n+            ids.append(session)\n+    return ids\n",
+      "elapsed_seconds": 6.625,
+      "evidence_incomplete": false,
+      "final_public": {
+        "cleanup_verified": true,
+        "container_name": "repomind-v2-5513559e034d49358df47fa280417378",
+        "elapsed_seconds": 1.1149128000251949,
+        "execution_error": null,
+        "exit_code": 0,
+        "expected_count": 3,
+        "infrastructure_error": false,
+        "judge_visible_to_agent": null,
+        "limit_reason": null,
+        "passed": true,
+        "stdout": "...                                                                      [100%]\n3 passed in 0.08s\n\nREPOMIND_RESULT {\"collected\": 3, \"errors\": 0, \"exit_code\": 0, \"failed\": 0, \"passed\": 3, \"skipped\": 0}\n",
+        "test_report": {
+          "collected": 3,
+          "errors": 0,
+          "exit_code": 0,
+          "failed": 0,
+          "passed": 3,
+          "skipped": 0
+        }
+      },
+      "infrastructure_error": false,
+      "initial_code_hashes": {
+        "README.md": "755a8ab2e2c4826ee7a06584603d148d505817f073e50a1db459e3b95587f6c4",
+        "src/delivery_history.py": "4a4760b1e5f44311d301d87792707f679b384b4b0d9cdb996a381c5532902a6b",
+        "tests/test_public.py": "23d648b43d08413ada698e9e230cd4f53ab0729e90f821f1bd030cfe21ba3ee6"
+      },
+      "input_tokens": null,
+      "memory_bytes": 449,
+      "memory_input": [
+        {
+          "commit": "cd68c3b49c30826e6c7597f4deeea1fda5c0d753",
+          "event_id": "review-1a5daf93078df2a41b140a7b72277b4da8a4ca26621e14d0addbce2e7cbd5569",
+          "field": "v4_acceptance_path",
+          "path": "reports/v4.0/acceptance.json",
+          "sha256": "07229549458d817d302466d1ce8c0dd684ef4337f53bdf5950dfd3440b8c9811",
+          "source_id": "review-source-1a5daf93078df2a41b140a7b72277b4da8a4ca26621e14d0addbce2e7cbd5569",
+          "subject": "codex",
+          "value": "codex_exec_wrapper"
+        }
+      ],
+      "model_requests": 0,
+      "money": null,
+      "name": "with_memory",
+      "observed": {
+        "causal_memory_use": "读写、检查和自述无法证明模型内部如何使用记忆。",
+        "changed_files": [
+          "src/delivery_history.py"
+        ],
+        "source_reads": [
+          "README.md",
+          "src/delivery_history.py",
+          "tests/test_public.py"
+        ]
+      },
+      "output_tokens": null,
+      "protected_files_intact": true,
+      "request_records": [
+        {
+          "at": "2026-11-18T09:41:03.362052+00:00",
+          "elapsed_seconds": 6.859994027763605e-05,
+          "error_type": null,
+          "finish_reason": "stop",
+          "raw_response": "{\"actions\": [{\"path\": \"README.md\", \"tool\": \"read_file\"}, {\"path\": \"src/delivery_history.py\", \"tool\": \"read_file\"}, {\"path\": \"tests/test_public.py\", \"tool\": \"read_file\"}]}",
+          "request_number": 1,
+          "request_payload_sha256": "7b95c70d298937f91215aa25a8d75ef161d2a129d044a38cd28f4010183fc11c",
+          "resolved_model": "simulation-no-model",
+          "response_id": null,
+          "system_fingerprint": null,
+          "usage": {
+            "cached_input_tokens": null,
+            "complete": false,
+            "input_tokens": null,
+            "output_tokens": null,
+            "raw": {},
+            "total_tokens": null
+          }
+        },
+        {
+          "at": "2026-11-18T09:41:03.435831+00:00",
+          "elapsed_seconds": 6.280001252889633e-05,
+          "error_type": null,
+          "finish_reason": "stop",
+          "raw_response": "{\"actions\": [{\"content\": \"def accepted_session_ids(rows):\\n    if not isinstance(rows, list):\\n        return []\\n    ids = []\\n    for row in rows:\\n        if not isinstance(row, dict) or row.get(\\\"mode\\\") != \\\"codex_exec_wrapper\\\":\\n            continue\\n        session = row.get(\\\"session_id\\\")\\n        if isinstance(session, str) and (session := session.strip()) and session not in ids:\\n            ids.append(session)\\n    return ids\\n\", \"path\": \"src/delivery_history.py\", \"tool\": \"write_file\"}]}",
+          "request_number": 2,
+          "request_payload_sha256": "f12c6f3a608e4021581ddc5b9295a6115b6df494dfd5711e4442e24afbf89c41",
+          "resolved_model": "simulation-no-model",
+          "response_id": null,
+          "system_fingerprint": null,
+          "usage": {
+            "cached_input_tokens": null,
+            "complete": false,
+            "input_tokens": null,
+            "output_tokens": null,
+            "raw": {},
+            "total_tokens": null
+          }
+        },
+        {
+          "at": "2026-11-18T09:41:03.485782+00:00",
+          "elapsed_seconds": 5.370005965232849e-05,
+          "error_type": null,
+          "finish_reason": "stop",
+          "raw_response": "{\"actions\": [{\"tool\": \"run_tests\"}, {\"tool\": \"git_diff\"}]}",
+          "request_number": 3,
+          "request_payload_sha256": "22967ece5fee2d461f3dd21c3f708d7bf05d37559555f4d9e01427145bc748cd",
+          "resolved_model": "simulation-no-model",
+          "response_id": null,
+          "system_fingerprint": null,
+          "usage": {
+            "cached_input_tokens": null,
+            "complete": false,
+            "input_tokens": null,
+            "output_tokens": null,
+            "raw": {},
+            "total_tokens": null
+          }
+        },
+        {
+          "at": "2026-11-18T09:41:05.494787+00:00",
+          "elapsed_seconds": 5.5699958465993404e-05,
+          "error_type": null,
+          "finish_reason": "stop",
+          "raw_response": "{\"actions\": [{\"summary\": \"Frozen offline solution fixture\", \"tool\": \"finish\"}]}",
+          "request_number": 4,
+          "request_payload_sha256": "db8a68cb8dcccc9359ac53150dedab048d6ae044d53884f008c83ccb326e4aaa",
+          "resolved_model": "simulation-no-model",
+          "response_id": null,
+          "system_fingerprint": null,
+          "usage": {
+            "cached_input_tokens": null,
+            "complete": false,
+            "input_tokens": null,
+            "output_tokens": null,
+            "raw": {},
+            "total_tokens": null
+          }
+        }
+      ],
+      "resolved_models": [
+        "simulation-no-model"
+      ],
+      "simulated_requests": 4,
+      "status": "finished",
+      "stop_reason": null,
+      "strict_success": 1,
+      "supervision_status": "exited",
+      "system_fingerprints": [],
+      "total_tokens": null,
+      "usage_complete": false
+    }
+  ],
+  "case": "history-acceptance-path",
+  "category": "historical",
+  "comparability": {
+    "fingerprints_match_when_reported": true,
+    "model_identifiers": [
+      "simulation-no-model"
+    ],
+    "returned_models_match": true,
+    "system_fingerprints": []
+  },
+  "ended_at": "2026-11-18T09:41:09.167078+00:00",
+  "execution_order": [
+    "without_memory",
+    "with_memory"
+  ],
+  "frozen": {
+    "budget": {
+      "max_actions": 20,
+      "max_context_chars": 24000,
+      "max_test_runs": 3,
+      "max_turns": 6
+    },
+    "correction": {
+      "content": "{\"protocol_error\":\"blank_response\",\"request\":\"Return one non-empty JSON actions object for the current task state. Use only declared tools. If ready, return finish by itself.\"}",
+      "role": "user"
+    },
+    "cross_task": "No pooled winner. Show task results and empty-input variation separately; one pair per task is descriptive.",
+    "frozen_at": "2026-11-18T09:40:19.009759+00:00",
+    "image": "sha256:4a391dd06f97ab2f6d801efc68f7379474eb5d4838ba850792604e2cf0b83eba",
+    "implementation": {
+      "agent/loop.py": "b78f25ad54318039e20f36e08600e3844f522cd672688f6d4469ba9dfd3296e4",
+      "agent/models.py": "48fb6183ac4b3a22b4109dfbb5e2576dd284281e263bc4013a1f3f72fd498ae3",
+      "agent/providers.py": "e7acf2a5fb1c053c5e59e60838fda539daf460c50e0d3daa44564eedd8c05750",
+      "agent/sandbox.py": "00f76123508024c90def75f78efae4a07d53d8f2f66cfe9cdd0a5fdca37300f1",
+      "agent/workspace.py": "d139e7bb5f2b862fdaa1601be6ff358389ea4465e40646a05bcc629d864bf530",
+      "codex_activity.py": "2109127cf3f8bda5534d36b77f80228c19df6d300c88e3152f4a80a5c9a9be7c",
+      "intelligence/config.py": "66513a88d8490b8827a25ff60fa2c042b7b3ff2542bb8b0b00966e5d12335764",
+      "intelligence/providers.py": "fab3fb2eba76483d693a5ef0d1001582c754afe3cae839c3ba7e2e56d4d94781",
+      "memory_effect.py": "5dd7b959f56e491902564a8c55ef2dc66ee2fc696fec59de64869f6ef42d92d3",
+      "memory_effect_cli.py": "1c8cca0a206413722a4fa902f69cd454dca9b56be0f6c0491bbe617eab6e8100",
+      "memory_effect_live.py": "f195332223f19f4aced4355451bf8fcf21eea4f85ed4d5614f26606f3e8c80ac",
+      "memory_pair_45.py": "89a088e09c00b9df44aa0dfbebf93650e460344512b47a514387f1f141814009",
+      "platform/tracing.py": "d685566d3e9abeb3da6129b4438f554a112d1e380967fa8b73929f09efe11abf"
+    },
+    "project": "RepoMind",
+    "schedule": [
+      {
+        "case": "history-acceptance-path",
+        "category": "historical",
+        "order": [
+          "without_memory",
+          "with_memory"
+        ]
+      },
+      {
+        "case": "source-policy-fallback",
+        "category": "current_source",
+        "order": [
+          "with_memory",
+          "without_memory"
+        ]
+      },
+      {
+        "case": "control-elapsed-display",
+        "category": "no_memory",
+        "order": [
+          "without_memory",
+          "with_memory"
+        ]
+      }
+    ],
+    "schema": 1,
+    "service": {
+      "automatic_retry": false,
+      "blank_corrections_per_arm": 1,
+      "endpoint": "https://api.deepseek.com/chat/completions",
+      "input_tokens": "Unknown until actual usage; character bounds are not Token counts.",
+      "max_completion_tokens": 2048,
+      "max_context_chars_per_request": 24000,
+      "max_output_tokens_total": 73728,
+      "max_request_bytes": 120000,
+      "max_requests_per_arm": 6,
+      "max_requests_total": 36,
+      "max_response_bytes": 1000000,
+      "model": "deepseek-flash",
+      "request_timeout_seconds": 60,
+      "temperature": 0,
+      "thinking": "disabled",
+      "wall_seconds_per_arm": 300
+    },
+    "source_version": "v4.4.2",
+    "stage_goal": "V4.5 多任务真实记忆效果验证",
+    "verdict": "Compare strict finish, independent checks passed, and total input plus output Token. All nonnegative with one improvement means improved, all zero equal, all nonpositive with one regression decreased, opposite signs mixed. Unknown usage, incomplete or incompatible pair, or empty-memory control means inconclusive."
+  },
+  "id": "pair-6a76060eb847",
+  "initial_files_identical": true,
+  "kind": "protocol_simulation",
+  "new_model_requests": 0,
+  "project": "RepoMind",
+  "quality_observation": [
+    {
+      "arm": "without_memory",
+      "checks_passed": 9,
+      "strict_success": 1,
+      "verified": true
+    },
+    {
+      "arm": "with_memory",
+      "checks_passed": 9,
+      "strict_success": 1,
+      "verified": true
+    }
+  ],
+  "sandbox": {
+    "backend": "docker_linux",
+    "capabilities": "ALL dropped",
+    "cpus": 1,
+    "engine_version": "29.5.3",
+    "host_code_fallback": false,
+    "image_id": "sha256:4a391dd06f97ab2f6d801efc68f7379474eb5d4838ba850792604e2cf0b83eba",
+    "max_output_bytes": 65536,
+    "memory_mb": 256,
+    "network": "none",
+    "no_new_privileges": true,
+    "pids_limit": 64,
+    "project_mount": "read-only",
+    "root_filesystem": "read-only",
+    "security_claim": "host capability isolation; not a hostile-code anti-cheating service or kernel-vulnerability guarantee",
+    "timeout_seconds": 25,
+    "user": "65532:65532"
+  },
+  "stage_goal": "V4.5 多任务真实记忆效果验证",
+  "started_at": "2026-11-18T09:40:53.892534+00:00",
+  "status": "completed",
+  "verdict": {
+    "direction": "not_measured",
+    "reason": "模拟响应和真实容器只验证执行链路；没有真实模型效果或 Token。"
+  }
+}

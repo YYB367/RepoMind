@@ -1,0 +1,37 @@
+[
+  [
+    {
+      "path": "README.md",
+      "tool": "read_file"
+    },
+    {
+      "path": "src/delivery_history.py",
+      "tool": "read_file"
+    },
+    {
+      "path": "tests/test_public.py",
+      "tool": "read_file"
+    }
+  ],
+  [
+    {
+      "content": "def accepted_session_ids(rows):\n    if not isinstance(rows, list):\n        return []\n    ids = []\n    for row in rows:\n        if not isinstance(row, dict) or row.get(\"mode\") != \"codex_exec_wrapper\":\n            continue\n        session = row.get(\"session_id\")\n        if isinstance(session, str) and (session := session.strip()) and session not in ids:\n            ids.append(session)\n    return ids\n",
+      "path": "src/delivery_history.py",
+      "tool": "write_file"
+    }
+  ],
+  [
+    {
+      "tool": "run_tests"
+    },
+    {
+      "tool": "git_diff"
+    }
+  ],
+  [
+    {
+      "summary": "Frozen offline solution fixture",
+      "tool": "finish"
+    }
+  ]
+]

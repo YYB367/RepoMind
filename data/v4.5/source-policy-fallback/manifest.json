@@ -1,0 +1,25 @@
+{
+  "files": {
+    "acceptance.py": {
+      "sha256": "1ba6d25d55f0ac0ccc5f56e1c25f217c05f6b07faa194d727b7cdc6b1df57d2c"
+    },
+    "memory.json": {
+      "sha256": "8269e73a57d866ddfbccb781a052e46126226f454ed4f22f744dea7df70a5326"
+    },
+    "offline-actions.json": {
+      "sha256": "f9ad84c4f6ca8e4ee0b2749fdf513b0ead2c831ba2ad4ad4ef1122e33ee9dfd4"
+    },
+    "public.py": {
+      "sha256": "77b580f05e7104ad8fd79b9c9087a2c66943f33066762f1de9b528858afde4ee"
+    },
+    "repository/README.md": {
+      "sha256": "72efe585f8fd3d07eb06b1e3dd548705e795aadfa8581608698a9f5127d2d829"
+    },
+    "repository/src/policy_display.py": {
+      "sha256": "098b044da50dd8907376e81b4bb9a3daccffab910a91d1ac4c2e015684187a5a"
+    },
+    "task.json": {
+      "sha256": "de722e2eeb18466b12ffef4ac404a951db14341317f99258f3a19f40d0aac447"
+    }
+  }
+}

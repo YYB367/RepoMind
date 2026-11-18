@@ -1,0 +1,85 @@
+{
+  "files": {
+    "control-elapsed-display/acceptance.py": {
+      "sha256": "14d0ba017816954a704c1de939d052f773f082483c6518b9eacd20ab328de11e"
+    },
+    "control-elapsed-display/manifest.json": {
+      "sha256": "48effaee61adf0ed0cee15e87d75dc64fec54438c01230b70e957975788460ab"
+    },
+    "control-elapsed-display/memory.json": {
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "control-elapsed-display/offline-actions.json": {
+      "sha256": "7ebfdfe8cfa168e26541d5a04b54a2d757a8220f2ee95244af583b5e63796064"
+    },
+    "control-elapsed-display/public.py": {
+      "sha256": "88f11ba4b40983bbdb85800f71c3738fce35c9490c0e71b1c59f2e73925f87af"
+    },
+    "control-elapsed-display/repository/README.md": {
+      "sha256": "3bc342154117db38a70a56e1197c33e4e90d95a5eb254e014ee723c13270cf5a"
+    },
+    "control-elapsed-display/repository/src/elapsed_display.py": {
+      "sha256": "b611971d00955229d1fccb89d3609b9aef8538071c1f58e95f4d8351121ae126"
+    },
+    "control-elapsed-display/task.json": {
+      "sha256": "656799fa13eba2af165d2243ec228454cdeb8d0f2e1bffb77e0c131deb8c699a"
+    },
+    "history-acceptance-path/acceptance.py": {
+      "sha256": "ae22c895162b82538c00d9fb53c9db22a423ab6b74f49e0579594f2357e83244"
+    },
+    "history-acceptance-path/manifest.json": {
+      "sha256": "1c0e90df9d7964836975609ff49ba4399ae1a248e6c5ef9226e90ae9f6bd5a8f"
+    },
+    "history-acceptance-path/memory.json": {
+      "sha256": "d1b888e47a6da966017b00278eb3938b0a9eb03a32adbbe2f93b3389761354ee"
+    },
+    "history-acceptance-path/offline-actions.json": {
+      "sha256": "b03eeb6df5c9ac1f158af6fcff6dc3f6abdf082312424696af272d0cbcaf45b1"
+    },
+    "history-acceptance-path/public.py": {
+      "sha256": "23d648b43d08413ada698e9e230cd4f53ab0729e90f821f1bd030cfe21ba3ee6"
+    },
+    "history-acceptance-path/repository/README.md": {
+      "sha256": "755a8ab2e2c4826ee7a06584603d148d505817f073e50a1db459e3b95587f6c4"
+    },
+    "history-acceptance-path/repository/src/delivery_history.py": {
+      "sha256": "4a4760b1e5f44311d301d87792707f679b384b4b0d9cdb996a381c5532902a6b"
+    },
+    "history-acceptance-path/task.json": {
+      "sha256": "467cfc5e5fac2dcfa487f0d97537ea4c361f174ae35a5df3cd406e1e3f24aa4d"
+    },
+    "outbound-review.json": {
+      "sha256": "4e9243fb97e1ee865ce183e5fc68ebad7b6bdd52ae6fd09fbdd796f5293a1bc0"
+    },
+    "protocol.json": {
+      "sha256": "ce69ddc0aa194d9cb82df5f53cfb878c94a228053f6200b95ab2636de5e98441"
+    },
+    "selection.json": {
+      "sha256": "cc31378b4e8c516ed07da8add281cda17de2035bfbea71c5600f7d13fb75c781"
+    },
+    "source-policy-fallback/acceptance.py": {
+      "sha256": "1ba6d25d55f0ac0ccc5f56e1c25f217c05f6b07faa194d727b7cdc6b1df57d2c"
+    },
+    "source-policy-fallback/manifest.json": {
+      "sha256": "14bddb2a8f0b5d6ba38e4a2c75815988f3cf26652f5fa41005803af8c78615d3"
+    },
+    "source-policy-fallback/memory.json": {
+      "sha256": "8269e73a57d866ddfbccb781a052e46126226f454ed4f22f744dea7df70a5326"
+    },
+    "source-policy-fallback/offline-actions.json": {
+      "sha256": "f9ad84c4f6ca8e4ee0b2749fdf513b0ead2c831ba2ad4ad4ef1122e33ee9dfd4"
+    },
+    "source-policy-fallback/public.py": {
+      "sha256": "77b580f05e7104ad8fd79b9c9087a2c66943f33066762f1de9b528858afde4ee"
+    },
+    "source-policy-fallback/repository/README.md": {
+      "sha256": "72efe585f8fd3d07eb06b1e3dd548705e795aadfa8581608698a9f5127d2d829"
+    },
+    "source-policy-fallback/repository/src/policy_display.py": {
+      "sha256": "098b044da50dd8907376e81b4bb9a3daccffab910a91d1ac4c2e015684187a5a"
+    },
+    "source-policy-fallback/task.json": {
+      "sha256": "de722e2eeb18466b12ffef4ac404a951db14341317f99258f3a19f40d0aac447"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "at": "2026-11-18T09:36:55.536054+00:00",
+  "elapsed_seconds": 5.350005812942982e-05,
+  "error_type": null,
+  "finish_reason": "stop",
+  "raw_response": "{\"actions\": [{\"tool\": \"finish\", \"summary\": \"simulation only\"}]}",
+  "request_number": 5,
+  "request_payload_sha256": "7bbdc354ff95ad2994cf313b3e7588678606f1dd19904e0a1135887455dfd87f",
+  "resolved_model": "deepseek-flash",
+  "response_id": null,
+  "system_fingerprint": null,
+  "usage": {
+    "cached_input_tokens": null,
+    "complete": false,
+    "input_tokens": null,
+    "output_tokens": null,
+    "raw": {},
+    "total_tokens": null
+  }
+}

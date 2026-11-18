@@ -1,0 +1,12 @@
+[
+  {
+    "commit": null,
+    "event_id": "review-f0b14f169b6c6d2a86bae6d52db1081745426a5b915109af1eb72f8a5fbc86ce",
+    "field": "recovery_acceptance_recommendation",
+    "path": "reports/v3-recovery/acceptance.json",
+    "sha256": "dc8ee150ab3045310d8f87a6d84c4fc8bf857a1c2d25ae4806e7ddb5683f0851",
+    "source_id": "review-source-f0b14f169b6c6d2a86bae6d52db1081745426a5b915109af1eb72f8a5fbc86ce",
+    "subject": "harness",
+    "value": "reference"
+  }
+]

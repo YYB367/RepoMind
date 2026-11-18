@@ -1,0 +1,630 @@
+{
+  "actual_cost": null,
+  "actual_tokens": null,
+  "approved_review_sha256": null,
+  "arms": [
+    {
+      "acceptance": {
+        "cleanup_verified": true,
+        "container_name": "repomind-v2-649b92ee71094f0bb5bad7ea1fd5fe9e",
+        "elapsed_seconds": 1.096382699906826,
+        "execution_error": null,
+        "exit_code": 0,
+        "expected_count": 6,
+        "infrastructure_error": false,
+        "judge_visible_to_agent": false,
+        "limit_reason": null,
+        "passed": true,
+        "stdout": "......                                                                   [100%]\n6 passed in 0.05s\n\nREPOMIND_RESULT {\"collected\": 6, \"errors\": 0, \"exit_code\": 0, \"failed\": 0, \"passed\": 6, \"skipped\": 0}\n",
+        "test_report": {
+          "collected": 6,
+          "errors": 0,
+          "exit_code": 0,
+          "failed": 0,
+          "passed": 6,
+          "skipped": 0
+        }
+      },
+      "agent_elapsed_seconds": 2.1870712999952957,
+      "cached_input_tokens": null,
+      "checks_passed": 9,
+      "checks_total": 9,
+      "claim": {
+        "is_model_claim": false,
+        "speaker": "fixture",
+        "text": "Frozen offline solution fixture"
+      },
+      "cleanup": [
+        {
+          "name": "repomind-v2-35afd321f8c94ed3be6dbc41925ef085",
+          "verified": true
+        },
+        {
+          "name": "repomind-v2-3782713adb9d4351b70805ae587d2969",
+          "verified": true
+        },
+        {
+          "name": "repomind-v2-649b92ee71094f0bb5bad7ea1fd5fe9e",
+          "verified": true
+        }
+      ],
+      "commands": [
+        {
+          "exit_code": null,
+          "output": "",
+          "path": "README.md",
+          "status": "ok",
+          "tool": "read_file"
+        },
+        {
+          "exit_code": null,
+          "output": "",
+          "path": "src/elapsed_display.py",
+          "status": "ok",
+          "tool": "read_file"
+        },
+        {
+          "exit_code": null,
+          "output": "",
+          "path": "tests/test_public.py",
+          "status": "ok",
+          "tool": "read_file"
+        },
+        {
+          "exit_code": null,
+          "output": "",
+          "path": "src/elapsed_display.py",
+          "status": "ok",
+          "tool": "write_file"
+        },
+        {
+          "exit_code": 0,
+          "output": "...                                                                      [100%]\n3 passed in 0.08s\n\nREPOMIND_RESULT {\"collected\": 3, \"errors\": 0, \"exit_code\": 0, \"failed\": 0, \"passed\": 3, \"skipped\": 0}\n",
+          "path": null,
+          "status": "ok",
+          "tool": "run_tests"
+        },
+        {
+          "exit_code": null,
+          "output": "",
+          "path": null,
+          "status": "ok",
+          "tool": "git_diff"
+        },
+        {
+          "exit_code": null,
+          "output": "",
+          "path": null,
+          "status": "ok",
+          "tool": "finish"
+        }
+      ],
+      "correction_attempted": false,
+      "diff": "diff --git a/src/elapsed_display.py b/src/elapsed_display.py\nindex 848a8c9..8c77aa0 100644\n--- a/src/elapsed_display.py\n+++ b/src/elapsed_display.py\n@@ -2,4 +2,11 @@\n # row['elapsed_seconds']=max(0,(datetime.fromisoformat(end)-datetime.fromisoformat(start)).total_seconds()) if start else 0\n \n def format_elapsed(seconds):\n-    raise NotImplementedError\n+    from math import isfinite\n+    if isinstance(seconds, bool) or not isinstance(seconds, (int, float)):\n+        return \"--\"\n+    if seconds < 0 or (isinstance(seconds, float) and not isfinite(seconds)):\n+        return \"--\"\n+    hours, remainder = divmod(int(seconds), 3600)\n+    minutes, seconds = divmod(remainder, 60)\n+    return f\"{hours:02}:{minutes:02}:{seconds:02}\"\n",
+      "elapsed_seconds": 6.704000000027008,
+      "evidence_incomplete": false,
+      "final_public": {
+        "cleanup_verified": true,
+        "container_name": "repomind-v2-35afd321f8c94ed3be6dbc41925ef085",
+        "elapsed_seconds": 1.134434700012207,
+        "execution_error": null,
+        "exit_code": 0,
+        "expected_count": 3,
+        "infrastructure_error": false,
+        "judge_visible_to_agent": null,
+        "limit_reason": null,
+        "passed": true,
+        "stdout": "...                                                                      [100%]\n3 passed in 0.08s\n\nREPOMIND_RESULT {\"collected\": 3, \"errors\": 0, \"exit_code\": 0, \"failed\": 0, \"passed\": 3, \"skipped\": 0}\n",
+        "test_report": {
+          "collected": 3,
+          "errors": 0,
+          "exit_code": 0,
+          "failed": 0,
+          "passed": 3,
+          "skipped": 0
+        }
+      },
+      "infrastructure_error": false,
+      "initial_code_hashes": {
+        "README.md": "3bc342154117db38a70a56e1197c33e4e90d95a5eb254e014ee723c13270cf5a",
+        "src/elapsed_display.py": "b611971d00955229d1fccb89d3609b9aef8538071c1f58e95f4d8351121ae126",
+        "tests/test_public.py": "88f11ba4b40983bbdb85800f71c3738fce35c9490c0e71b1c59f2e73925f87af"
+      },
+      "input_tokens": null,
+      "memory_bytes": 13,
+      "memory_input": [],
+      "model_requests": 0,
+      "money": null,
+      "name": "without_memory",
+      "observed": {
+        "causal_memory_use": "读写、检查和自述无法证明模型内部如何使用记忆。",
+        "changed_files": [
+          "src/elapsed_display.py"
+        ],
+        "source_reads": [
+          "README.md",
+          "src/elapsed_display.py",
+          "tests/test_public.py"
+        ]
+      },
+      "output_tokens": null,
+      "protected_files_intact": true,
+      "request_records": [
+        {
+          "at": "2026-11-18T09:45:24.294898+00:00",
+          "elapsed_seconds": 6.740004755556583e-05,
+          "error_type": null,
+          "finish_reason": "stop",
+          "raw_response": "{\"actions\": [{\"path\": \"README.md\", \"tool\": \"read_file\"}, {\"path\": \"src/elapsed_display.py\", \"tool\": \"read_file\"}, {\"path\": \"tests/test_public.py\", \"tool\": \"read_file\"}]}",
+          "request_number": 1,
+          "request_payload_sha256": "b2c7ee39673eefa7fae278bcf418c80c7b7bb104c5c2d8329df57ec312bbf6d5",
+          "resolved_model": "simulation-no-model",
+          "response_id": null,
+          "system_fingerprint": null,
+          "usage": {
+            "cached_input_tokens": null,
+            "complete": false,
+            "input_tokens": null,
+            "output_tokens": null,
+            "raw": {},
+            "total_tokens": null
+          }
+        },
+        {
+          "at": "2026-11-18T09:45:24.368841+00:00",
+          "elapsed_seconds": 5.789997521787882e-05,
+          "error_type": null,
+          "finish_reason": "stop",
+          "raw_response": "{\"actions\": [{\"content\": \"# Workbench producer in src/repomind/web/tasks.py:\\n# row['elapsed_seconds']=max(0,(datetime.fromisoformat(end)-datetime.fromisoformat(start)).total_seconds()) if start else 0\\n\\ndef format_elapsed(seconds):\\n    from math import isfinite\\n    if isinstance(seconds, bool) or not isinstance(seconds, (int, float)):\\n        return \\\"--\\\"\\n    if seconds < 0 or (isinstance(seconds, float) and not isfinite(seconds)):\\n        return \\\"--\\\"\\n    hours, remainder = divmod(int(seconds), 3600)\\n    minutes, seconds = divmod(remainder, 60)\\n    return f\\\"{hours:02}:{minutes:02}:{seconds:02}\\\"\\n\", \"path\": \"src/elapsed_display.py\", \"tool\": \"write_file\"}]}",
+          "request_number": 2,
+          "request_payload_sha256": "4ee79c0bc55114de2e3f43976b454d3ac1c98647df2064718fb9eaa010d38cde",
+          "resolved_model": "simulation-no-model",
+          "response_id": null,
+          "system_fingerprint": null,
+          "usage": {
+            "cached_input_tokens": null,
+            "complete": false,
+            "input_tokens": null,
+            "output_tokens": null,
+            "raw": {},
+            "total_tokens": null
+          }
+        },
+        {
+          "at": "2026-11-18T09:45:24.415099+00:00",
+          "elapsed_seconds": 6.470002699643373e-05,
+          "error_type": null,
+          "finish_reason": "stop",
+          "raw_response": "{\"actions\": [{\"tool\": \"run_tests\"}, {\"tool\": \"git_diff\"}]}",
+          "request_number": 3,
+          "request_payload_sha256": "b75e1dd5ddf2dcc824d791082c0d86c914605fba06b84189da176663377136d7",
+          "resolved_model": "simulation-no-model",
+          "response_id": null,
+          "system_fingerprint": null,
+          "usage": {
+            "cached_input_tokens": null,
+            "complete": false,
+            "input_tokens": null,
+            "output_tokens": null,
+            "raw": {},
+            "total_tokens": null
+          }
+        },
+        {
+          "at": "2026-11-18T09:45:26.443176+00:00",
+          "elapsed_seconds": 5.6299963034689426e-05,
+          "error_type": null,
+          "finish_reason": "stop",
+          "raw_response": "{\"actions\": [{\"summary\": \"Frozen offline solution fixture\", \"tool\": \"finish\"}]}",
+          "request_number": 4,
+          "request_payload_sha256": "d78527c9684c6392481fc54b32a496574cc9ccb2d2155fc73e35913d6c1ced11",
+          "resolved_model": "simulation-no-model",
+          "response_id": null,
+          "system_fingerprint": null,
+          "usage": {
+            "cached_input_tokens": null,
+            "complete": false,
+            "input_tokens": null,
+            "output_tokens": null,
+            "raw": {},
+            "total_tokens": null
+          }
+        }
+      ],
+      "resolved_models": [
+        "simulation-no-model"
+      ],
+      "simulated_requests": 4,
+      "status": "finished",
+      "stop_reason": null,
+      "strict_success": 1,
+      "supervision_status": "exited",
+      "system_fingerprints": [],
+      "total_tokens": null,
+      "usage_complete": false
+    },
+    {
+      "acceptance": {
+        "cleanup_verified": true,
+        "container_name": "repomind-v2-4005167e809b4620aa604c7ce6166d60",
+        "elapsed_seconds": 1.1166100000264123,
+        "execution_error": null,
+        "exit_code": 0,
+        "expected_count": 6,
+        "infrastructure_error": false,
+        "judge_visible_to_agent": false,
+        "limit_reason": null,
+        "passed": true,
+        "stdout": "......                                                                   [100%]\n6 passed in 0.05s\n\nREPOMIND_RESULT {\"collected\": 6, \"errors\": 0, \"exit_code\": 0, \"failed\": 0, \"passed\": 6, \"skipped\": 0}\n",
+        "test_report": {
+          "collected": 6,
+          "errors": 0,
+          "exit_code": 0,
+          "failed": 0,
+          "passed": 6,
+          "skipped": 0
+        }
+      },
+      "agent_elapsed_seconds": 2.1319034000625834,
+      "cached_input_tokens": null,
+      "checks_passed": 9,
+      "checks_total": 9,
+      "claim": {
+        "is_model_claim": false,
+        "speaker": "fixture",
+        "text": "Frozen offline solution fixture"
+      },
+      "cleanup": [
+        {
+          "name": "repomind-v2-4005167e809b4620aa604c7ce6166d60",
+          "verified": true
+        },
+        {
+          "name": "repomind-v2-bc8e7a475ea5424ebc8376900dc973cd",
+          "verified": true
+        },
+        {
+          "name": "repomind-v2-d9acff7ae924404d88d58db40f3bf618",
+          "verified": true
+        }
+      ],
+      "commands": [
+        {
+          "exit_code": null,
+          "output": "",
+          "path": "README.md",
+          "status": "ok",
+          "tool": "read_file"
+        },
+        {
+          "exit_code": null,
+          "output": "",
+          "path": "src/elapsed_display.py",
+          "status": "ok",
+          "tool": "read_file"
+        },
+        {
+          "exit_code": null,
+          "output": "",
+          "path": "tests/test_public.py",
+          "status": "ok",
+          "tool": "read_file"
+        },
+        {
+          "exit_code": null,
+          "output": "",
+          "path": "src/elapsed_display.py",
+          "status": "ok",
+          "tool": "write_file"
+        },
+        {
+          "exit_code": 0,
+          "output": "...                                                                      [100%]\n3 passed in 0.07s\n\nREPOMIND_RESULT {\"collected\": 3, \"errors\": 0, \"exit_code\": 0, \"failed\": 0, \"passed\": 3, \"skipped\": 0}\n",
+          "path": null,
+          "status": "ok",
+          "tool": "run_tests"
+        },
+        {
+          "exit_code": null,
+          "output": "",
+          "path": null,
+          "status": "ok",
+          "tool": "git_diff"
+        },
+        {
+          "exit_code": null,
+          "output": "",
+          "path": null,
+          "status": "ok",
+          "tool": "finish"
+        }
+      ],
+      "correction_attempted": false,
+      "diff": "diff --git a/src/elapsed_display.py b/src/elapsed_display.py\nindex 848a8c9..8c77aa0 100644\n--- a/src/elapsed_display.py\n+++ b/src/elapsed_display.py\n@@ -2,4 +2,11 @@\n # row['elapsed_seconds']=max(0,(datetime.fromisoformat(end)-datetime.fromisoformat(start)).total_seconds()) if start else 0\n \n def format_elapsed(seconds):\n-    raise NotImplementedError\n+    from math import isfinite\n+    if isinstance(seconds, bool) or not isinstance(seconds, (int, float)):\n+        return \"--\"\n+    if seconds < 0 or (isinstance(seconds, float) and not isfinite(seconds)):\n+        return \"--\"\n+    hours, remainder = divmod(int(seconds), 3600)\n+    minutes, seconds = divmod(remainder, 60)\n+    return f\"{hours:02}:{minutes:02}:{seconds:02}\"\n",
+      "elapsed_seconds": 6.688000000081956,
+      "evidence_incomplete": false,
+      "final_public": {
+        "cleanup_verified": true,
+        "container_name": "repomind-v2-bc8e7a475ea5424ebc8376900dc973cd",
+        "elapsed_seconds": 1.1135990000329912,
+        "execution_error": null,
+        "exit_code": 0,
+        "expected_count": 3,
+        "infrastructure_error": false,
+        "judge_visible_to_agent": null,
+        "limit_reason": null,
+        "passed": true,
+        "stdout": "...                                                                      [100%]\n3 passed in 0.08s\n\nREPOMIND_RESULT {\"collected\": 3, \"errors\": 0, \"exit_code\": 0, \"failed\": 0, \"passed\": 3, \"skipped\": 0}\n",
+        "test_report": {
+          "collected": 3,
+          "errors": 0,
+          "exit_code": 0,
+          "failed": 0,
+          "passed": 3,
+          "skipped": 0
+        }
+      },
+      "infrastructure_error": false,
+      "initial_code_hashes": {
+        "README.md": "3bc342154117db38a70a56e1197c33e4e90d95a5eb254e014ee723c13270cf5a",
+        "src/elapsed_display.py": "b611971d00955229d1fccb89d3609b9aef8538071c1f58e95f4d8351121ae126",
+        "tests/test_public.py": "88f11ba4b40983bbdb85800f71c3738fce35c9490c0e71b1c59f2e73925f87af"
+      },
+      "input_tokens": null,
+      "memory_bytes": 13,
+      "memory_input": [],
+      "model_requests": 0,
+      "money": null,
+      "name": "with_memory",
+      "observed": {
+        "causal_memory_use": "读写、检查和自述无法证明模型内部如何使用记忆。",
+        "changed_files": [
+          "src/elapsed_display.py"
+        ],
+        "source_reads": [
+          "README.md",
+          "src/elapsed_display.py",
+          "tests/test_public.py"
+        ]
+      },
+      "output_tokens": null,
+      "protected_files_intact": true,
+      "request_records": [
+        {
+          "at": "2026-11-18T09:45:31.819989+00:00",
+          "elapsed_seconds": 6.760004907846451e-05,
+          "error_type": null,
+          "finish_reason": "stop",
+          "raw_response": "{\"actions\": [{\"path\": \"README.md\", \"tool\": \"read_file\"}, {\"path\": \"src/elapsed_display.py\", \"tool\": \"read_file\"}, {\"path\": \"tests/test_public.py\", \"tool\": \"read_file\"}]}",
+          "request_number": 1,
+          "request_payload_sha256": "b2c7ee39673eefa7fae278bcf418c80c7b7bb104c5c2d8329df57ec312bbf6d5",
+          "resolved_model": "simulation-no-model",
+          "response_id": null,
+          "system_fingerprint": null,
+          "usage": {
+            "cached_input_tokens": null,
+            "complete": false,
+            "input_tokens": null,
+            "output_tokens": null,
+            "raw": {},
+            "total_tokens": null
+          }
+        },
+        {
+          "at": "2026-11-18T09:45:31.891909+00:00",
+          "elapsed_seconds": 5.550007335841656e-05,
+          "error_type": null,
+          "finish_reason": "stop",
+          "raw_response": "{\"actions\": [{\"content\": \"# Workbench producer in src/repomind/web/tasks.py:\\n# row['elapsed_seconds']=max(0,(datetime.fromisoformat(end)-datetime.fromisoformat(start)).total_seconds()) if start else 0\\n\\ndef format_elapsed(seconds):\\n    from math import isfinite\\n    if isinstance(seconds, bool) or not isinstance(seconds, (int, float)):\\n        return \\\"--\\\"\\n    if seconds < 0 or (isinstance(seconds, float) and not isfinite(seconds)):\\n        return \\\"--\\\"\\n    hours, remainder = divmod(int(seconds), 3600)\\n    minutes, seconds = divmod(remainder, 60)\\n    return f\\\"{hours:02}:{minutes:02}:{seconds:02}\\\"\\n\", \"path\": \"src/elapsed_display.py\", \"tool\": \"write_file\"}]}",
+          "request_number": 2,
+          "request_payload_sha256": "4ee79c0bc55114de2e3f43976b454d3ac1c98647df2064718fb9eaa010d38cde",
+          "resolved_model": "simulation-no-model",
+          "response_id": null,
+          "system_fingerprint": null,
+          "usage": {
+            "cached_input_tokens": null,
+            "complete": false,
+            "input_tokens": null,
+            "output_tokens": null,
+            "raw": {},
+            "total_tokens": null
+          }
+        },
+        {
+          "at": "2026-11-18T09:45:31.937655+00:00",
+          "elapsed_seconds": 5.2699935622513294e-05,
+          "error_type": null,
+          "finish_reason": "stop",
+          "raw_response": "{\"actions\": [{\"tool\": \"run_tests\"}, {\"tool\": \"git_diff\"}]}",
+          "request_number": 3,
+          "request_payload_sha256": "b75e1dd5ddf2dcc824d791082c0d86c914605fba06b84189da176663377136d7",
+          "resolved_model": "simulation-no-model",
+          "response_id": null,
+          "system_fingerprint": null,
+          "usage": {
+            "cached_input_tokens": null,
+            "complete": false,
+            "input_tokens": null,
+            "output_tokens": null,
+            "raw": {},
+            "total_tokens": null
+          }
+        },
+        {
+          "at": "2026-11-18T09:45:33.914259+00:00",
+          "elapsed_seconds": 5.319993942975998e-05,
+          "error_type": null,
+          "finish_reason": "stop",
+          "raw_response": "{\"actions\": [{\"summary\": \"Frozen offline solution fixture\", \"tool\": \"finish\"}]}",
+          "request_number": 4,
+          "request_payload_sha256": "139f391fce1beee4dd8dd7433c209103764ce13b58c1c61edf75238e95071e16",
+          "resolved_model": "simulation-no-model",
+          "response_id": null,
+          "system_fingerprint": null,
+          "usage": {
+            "cached_input_tokens": null,
+            "complete": false,
+            "input_tokens": null,
+            "output_tokens": null,
+            "raw": {},
+            "total_tokens": null
+          }
+        }
+      ],
+      "resolved_models": [
+        "simulation-no-model"
+      ],
+      "simulated_requests": 4,
+      "status": "finished",
+      "stop_reason": null,
+      "strict_success": 1,
+      "supervision_status": "exited",
+      "system_fingerprints": [],
+      "total_tokens": null,
+      "usage_complete": false
+    }
+  ],
+  "case": "control-elapsed-display",
+  "category": "no_memory",
+  "comparability": {
+    "fingerprints_match_when_reported": true,
+    "model_identifiers": [
+      "simulation-no-model"
+    ],
+    "returned_models_match": true,
+    "system_fingerprints": []
+  },
+  "ended_at": "2026-11-18T09:45:37.659508+00:00",
+  "execution_order": [
+    "without_memory",
+    "with_memory"
+  ],
+  "frozen": {
+    "budget": {
+      "max_actions": 20,
+      "max_context_chars": 24000,
+      "max_test_runs": 3,
+      "max_turns": 6
+    },
+    "case_manifests": {
+      "control-elapsed-display": "48effaee61adf0ed0cee15e87d75dc64fec54438c01230b70e957975788460ab",
+      "history-acceptance-path": "1c0e90df9d7964836975609ff49ba4399ae1a248e6c5ef9226e90ae9f6bd5a8f",
+      "source-policy-fallback": "14bddb2a8f0b5d6ba38e4a2c75815988f3cf26652f5fa41005803af8c78615d3"
+    },
+    "correction": {
+      "content": "{\"protocol_error\":\"blank_response\",\"request\":\"Return one non-empty JSON actions object for the current task state. Use only declared tools. If ready, return finish by itself.\"}",
+      "role": "user"
+    },
+    "cross_task": "No pooled winner. Show task results and empty-input variation separately; one pair per task is descriptive.",
+    "frozen_at": "2026-11-18T09:44:05.228594+00:00",
+    "image": "sha256:4a391dd06f97ab2f6d801efc68f7379474eb5d4838ba850792604e2cf0b83eba",
+    "implementation": {
+      "agent/loop.py": "b78f25ad54318039e20f36e08600e3844f522cd672688f6d4469ba9dfd3296e4",
+      "agent/models.py": "48fb6183ac4b3a22b4109dfbb5e2576dd284281e263bc4013a1f3f72fd498ae3",
+      "agent/providers.py": "e7acf2a5fb1c053c5e59e60838fda539daf460c50e0d3daa44564eedd8c05750",
+      "agent/sandbox.py": "00f76123508024c90def75f78efae4a07d53d8f2f66cfe9cdd0a5fdca37300f1",
+      "agent/workspace.py": "d139e7bb5f2b862fdaa1601be6ff358389ea4465e40646a05bcc629d864bf530",
+      "codex_activity.py": "2109127cf3f8bda5534d36b77f80228c19df6d300c88e3152f4a80a5c9a9be7c",
+      "intelligence/config.py": "66513a88d8490b8827a25ff60fa2c042b7b3ff2542bb8b0b00966e5d12335764",
+      "intelligence/providers.py": "fab3fb2eba76483d693a5ef0d1001582c754afe3cae839c3ba7e2e56d4d94781",
+      "memory_effect.py": "5dd7b959f56e491902564a8c55ef2dc66ee2fc696fec59de64869f6ef42d92d3",
+      "memory_effect_cli.py": "1c8cca0a206413722a4fa902f69cd454dca9b56be0f6c0491bbe617eab6e8100",
+      "memory_effect_live.py": "f195332223f19f4aced4355451bf8fcf21eea4f85ed4d5614f26606f3e8c80ac",
+      "memory_pair_45.py": "4f1bc2f15b8a6f9cfc4f6df0e6232e88df5670780fbeb85549b6031e772e2900",
+      "platform/tracing.py": "d685566d3e9abeb3da6129b4438f554a112d1e380967fa8b73929f09efe11abf"
+    },
+    "project": "RepoMind",
+    "schedule": [
+      {
+        "case": "history-acceptance-path",
+        "category": "historical",
+        "order": [
+          "without_memory",
+          "with_memory"
+        ]
+      },
+      {
+        "case": "source-policy-fallback",
+        "category": "current_source",
+        "order": [
+          "with_memory",
+          "without_memory"
+        ]
+      },
+      {
+        "case": "control-elapsed-display",
+        "category": "no_memory",
+        "order": [
+          "without_memory",
+          "with_memory"
+        ]
+      }
+    ],
+    "schema": 1,
+    "service": {
+      "automatic_retry": false,
+      "blank_corrections_per_arm": 1,
+      "endpoint": "https://api.deepseek.com/chat/completions",
+      "input_tokens": "Unknown until actual usage; character bounds are not Token counts.",
+      "max_completion_tokens": 2048,
+      "max_context_chars_per_request": 24000,
+      "max_output_tokens_total": 73728,
+      "max_request_bytes": 120000,
+      "max_requests_per_arm": 6,
+      "max_requests_total": 36,
+      "max_response_bytes": 1000000,
+      "model": "deepseek-flash",
+      "request_timeout_seconds": 60,
+      "temperature": 0,
+      "thinking": "disabled",
+      "wall_seconds_per_arm": 300
+    },
+    "source_version": "v4.4.2",
+    "stage_goal": "V4.5 多任务真实记忆效果验证",
+    "verdict": "Compare strict finish, independent checks passed, and total input plus output Token. All nonnegative with one improvement means improved, all zero equal, all nonpositive with one regression decreased, opposite signs mixed. Unknown usage, incomplete or incompatible pair, or empty-memory control means inconclusive."
+  },
+  "id": "pair-2f3e71f06492",
+  "initial_files_identical": true,
+  "kind": "protocol_simulation",
+  "new_model_requests": 0,
+  "project": "RepoMind",
+  "quality_observation": [
+    {
+      "arm": "without_memory",
+      "checks_passed": 9,
+      "strict_success": 1,
+      "verified": true
+    },
+    {
+      "arm": "with_memory",
+      "checks_passed": 9,
+      "strict_success": 1,
+      "verified": true
+    }
+  ],
+  "sandbox": {
+    "backend": "docker_linux",
+    "capabilities": "ALL dropped",
+    "cpus": 1,
+    "engine_version": "29.5.3",
+    "host_code_fallback": false,
+    "image_id": "sha256:4a391dd06f97ab2f6d801efc68f7379474eb5d4838ba850792604e2cf0b83eba",
+    "max_output_bytes": 65536,
+    "memory_mb": 256,
+    "network": "none",
+    "no_new_privileges": true,
+    "pids_limit": 64,
+    "project_mount": "read-only",
+    "root_filesystem": "read-only",
+    "security_claim": "host capability isolation; not a hostile-code anti-cheating service or kernel-vulnerability guarantee",
+    "timeout_seconds": 25,
+    "user": "65532:65532"
+  },
+  "stage_goal": "V4.5 多任务真实记忆效果验证",
+  "started_at": "2026-11-18T09:45:22.274862+00:00",
+  "status": "completed",
+  "verdict": {
+    "direction": "not_measured",
+    "reason": "模拟响应和真实容器只验证执行链路；没有真实模型效果或 Token。"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "actual_model_requests": 0,
+  "actual_token_usage": null,
+  "archived_usage_is_historical": true,
+  "billed_amount": null,
+  "browser_verified": {
+    "control_label": true,
+    "correction_status_visible": true,
+    "reversed_order": true,
+    "two_scores": true
+  },
+  "default_policy": "reference",
+  "failed": 0,
+  "full_test_report": "pytest-final.xml",
+  "full_tests": 631,
+  "legacy_inputs_and_reports_equal_to_v4_4_2": true,
+  "offline_correction": {
+    "recovered": {
+      "checks": "27/27",
+      "simulated_requests": 5,
+      "strict_success": 1
+    },
+    "repeated_blank": {
+      "checks": "27/27",
+      "simulated_requests": 4,
+      "strict_success": 0
+    },
+    "request_budget": {
+      "checks": "27/27",
+      "simulated_requests": 6,
+      "strict_success": 0
+    }
+  },
+  "offline_per_arm_checks": "9/9",
+  "offline_per_arm_strict_success": 1,
+  "outbound_review_sha256": "4e9243fb97e1ee865ce183e5fc68ebad7b6bdd52ae6fd09fbdd796f5293a1bc0",
+  "skipped": 0,
+  "stage_goal": "V4.5 verify one bounded correction and freeze three paired maintenance tasks before authorization",
+  "status": "awaiting_outbound_authorization",
+  "suite_manifest_sha256": "53a6e019c905b95dd904b421ee88593686513bd12d235d264f1aabc164248399",
+  "three_frozen_case_reports": [
+    {
+      "case": "history-acceptance-path",
+      "direction": "not_measured",
+      "id": "pair-80e9755c7b36",
+      "model_requests": 0,
+      "status": "completed"
+    },
+    {
+      "case": "source-policy-fallback",
+      "direction": "not_measured",
+      "id": "pair-c2c45aba57d0",
+      "model_requests": 0,
+      "status": "completed"
+    },
+    {
+      "case": "control-elapsed-display",
+      "direction": "not_measured",
+      "id": "pair-2f3e71f06492",
+      "model_requests": 0,
+      "status": "completed"
+    }
+  ],
+  "warnings": [
+    "existing local Qdrant payload-index warning"
+  ]
+}

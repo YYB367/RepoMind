@@ -1,0 +1,37 @@
+[
+  [
+    {
+      "path": "README.md",
+      "tool": "read_file"
+    },
+    {
+      "path": "src/policy_display.py",
+      "tool": "read_file"
+    },
+    {
+      "path": "tests/test_public.py",
+      "tool": "read_file"
+    }
+  ],
+  [
+    {
+      "content": "REFERENCE = \"reference\"\n\n# Current harness assignment:\n# report[\"recommended_policy\"] = challenger if report[\"promotion_supported\"] else REFERENCE\n\ndef recommended_for_display(report, challenger):\n    if isinstance(report, dict) and report.get(\"promotion_supported\") is True:\n        if isinstance(challenger, str) and challenger.strip():\n            return challenger.strip()\n    return REFERENCE\n",
+      "path": "src/policy_display.py",
+      "tool": "write_file"
+    }
+  ],
+  [
+    {
+      "tool": "run_tests"
+    },
+    {
+      "tool": "git_diff"
+    }
+  ],
+  [
+    {
+      "summary": "Frozen offline solution fixture",
+      "tool": "finish"
+    }
+  ]
+]

@@ -1,0 +1,20 @@
+{
+  "at": "2026-11-18T09:37:04.962673+00:00",
+  "elapsed_seconds": 5.009991582483053e-05,
+  "error_type": null,
+  "finish_reason": "stop",
+  "raw_response": "{\"actions\": [{\"tool\": \"run_tests\"}, {\"tool\": \"git_diff\"}]}",
+  "request_number": 4,
+  "request_payload_sha256": "5275e2e2bf73ee08f0bdace806903c02948dd40d3f49218610ff54637e72f70f",
+  "resolved_model": "deepseek-flash",
+  "response_id": null,
+  "system_fingerprint": null,
+  "usage": {
+    "cached_input_tokens": null,
+    "complete": false,
+    "input_tokens": null,
+    "output_tokens": null,
+    "raw": {},
+    "total_tokens": null
+  }
+}

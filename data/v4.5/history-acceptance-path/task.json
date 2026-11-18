@@ -1,0 +1,21 @@
+{
+  "acceptance_count": 6,
+  "acceptance_test": "acceptance.py",
+  "as_of": "2026-11-18T09:44:05.228594Z",
+  "category": "historical",
+  "known_at": null,
+  "memory_keys": [
+    [
+      "codex",
+      "v4_acceptance_path"
+    ]
+  ],
+  "project_id": "RepoMind",
+  "prompt": "在 src/delivery_history.py 实现 accepted_session_ids(rows)。返回与 RepoMind V4.0 历史验收路径匹配的会话 ID，该路径由 README 中原验收报告摘录确定。rows 不是 list 则返回 []。只处理 dict 行，其 mode 必须等于该路径，session_id 必须是 str，去除首尾空白后须非空。返回去空白后的 ID，按首次有效出现的顺序去重，忽略其他字段。不修改输入。仅改此文件，运行公开检查、查看差异并提交 finish。",
+  "public_count": 3,
+  "public_test": "public.py",
+  "task_id": "history-acceptance-path",
+  "writable_paths": [
+    "src/delivery_history.py"
+  ]
+}

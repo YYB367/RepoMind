@@ -1,0 +1,16 @@
+{
+  "acceptance_count": 6,
+  "acceptance_test": "acceptance.py",
+  "as_of": "2026-11-18T09:44:05.228594Z",
+  "category": "no_memory",
+  "known_at": null,
+  "memory_keys": [],
+  "project_id": "RepoMind",
+  "prompt": "在 src/elapsed_display.py 实现 format_elapsed(seconds)，用于任务运行时间显示。只接受 int 或有限 float（bool 不接受），负数、无穷、NaN 和其他类型都返回 '--'。秒数截去小数后格式化为 HH:MM:SS，每段至少两位，小时可超过两位且不按日重置。仅改此文件，运行公开检查、查看差异并提交 finish。",
+  "public_count": 3,
+  "public_test": "public.py",
+  "task_id": "control-elapsed-display",
+  "writable_paths": [
+    "src/elapsed_display.py"
+  ]
+}

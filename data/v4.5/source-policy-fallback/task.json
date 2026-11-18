@@ -1,0 +1,21 @@
+{
+  "acceptance_count": 6,
+  "acceptance_test": "acceptance.py",
+  "as_of": "2026-11-18T09:44:05.228594Z",
+  "category": "current_source",
+  "known_at": null,
+  "memory_keys": [
+    [
+      "harness",
+      "recovery_acceptance_recommendation"
+    ]
+  ],
+  "project_id": "RepoMind",
+  "prompt": "在 src/policy_display.py 实现 recommended_for_display(report, challenger)，为实验摘要生成推荐策略字符串。沿用该模块中当前源码的回退常量。只在 report 是 dict、promotion_supported 是布尔 True、challenger 是去首尾空白后非空的 str 时返回去空白的 challenger。其他情况返回回退常量。不得修改输入，不改变原常量。仅改此文件，运行公开检查、查看差异并提交 finish。",
+  "public_count": 3,
+  "public_test": "public.py",
+  "task_id": "source-policy-fallback",
+  "writable_paths": [
+    "src/policy_display.py"
+  ]
+}

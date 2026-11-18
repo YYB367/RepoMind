@@ -1,0 +1,29 @@
+{
+  "at": "2026-11-18T09:36:53.215068+00:00",
+  "elapsed_seconds": 5.549995694309473e-05,
+  "error_type": null,
+  "finish_reason": "stop",
+  "raw_response": "{\"actions\":[{\"tool\":\"read_file\",\"path\":\"src/pagination.py\"},{\"tool\":\"read_file\",\"path\":\"tests/test_public.py\"},{\"tool\":\"read_file\",\"path\":\"README.md\"}]}",
+  "request_number": 1,
+  "request_payload_sha256": "851e45d7196dde94bb22097860496f1f61a8d8997f33b541f320c037f923b2c7",
+  "resolved_model": "deepseek-flash",
+  "response_id": "477b135a-42b1-4052-a325-22aa9fc906bf",
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+  "usage": {
+    "cached_input_tokens": 256,
+    "complete": true,
+    "input_tokens": 581,
+    "output_tokens": 43,
+    "raw": {
+      "completion_tokens": 43,
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 325,
+      "prompt_tokens": 581,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "total_tokens": 624
+    },
+    "total_tokens": 624
+  }
+}

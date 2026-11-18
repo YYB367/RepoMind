@@ -1,0 +1,84 @@
+{
+  "budget": {
+    "max_actions": 20,
+    "max_context_chars": 24000,
+    "max_test_runs": 3,
+    "max_turns": 6
+  },
+  "case_manifests": {
+    "control-elapsed-display": "48effaee61adf0ed0cee15e87d75dc64fec54438c01230b70e957975788460ab",
+    "history-acceptance-path": "1c0e90df9d7964836975609ff49ba4399ae1a248e6c5ef9226e90ae9f6bd5a8f",
+    "source-policy-fallback": "14bddb2a8f0b5d6ba38e4a2c75815988f3cf26652f5fa41005803af8c78615d3"
+  },
+  "correction": {
+    "content": "{\"protocol_error\":\"blank_response\",\"request\":\"Return one non-empty JSON actions object for the current task state. Use only declared tools. If ready, return finish by itself.\"}",
+    "role": "user"
+  },
+  "cross_task": "No pooled winner. Show task results and empty-input variation separately; one pair per task is descriptive.",
+  "frozen_at": "2026-11-18T09:44:05.228594+00:00",
+  "image": "sha256:4a391dd06f97ab2f6d801efc68f7379474eb5d4838ba850792604e2cf0b83eba",
+  "implementation": {
+    "agent/loop.py": "b78f25ad54318039e20f36e08600e3844f522cd672688f6d4469ba9dfd3296e4",
+    "agent/models.py": "48fb6183ac4b3a22b4109dfbb5e2576dd284281e263bc4013a1f3f72fd498ae3",
+    "agent/providers.py": "e7acf2a5fb1c053c5e59e60838fda539daf460c50e0d3daa44564eedd8c05750",
+    "agent/sandbox.py": "00f76123508024c90def75f78efae4a07d53d8f2f66cfe9cdd0a5fdca37300f1",
+    "agent/workspace.py": "d139e7bb5f2b862fdaa1601be6ff358389ea4465e40646a05bcc629d864bf530",
+    "codex_activity.py": "2109127cf3f8bda5534d36b77f80228c19df6d300c88e3152f4a80a5c9a9be7c",
+    "intelligence/config.py": "66513a88d8490b8827a25ff60fa2c042b7b3ff2542bb8b0b00966e5d12335764",
+    "intelligence/providers.py": "fab3fb2eba76483d693a5ef0d1001582c754afe3cae839c3ba7e2e56d4d94781",
+    "memory_effect.py": "5dd7b959f56e491902564a8c55ef2dc66ee2fc696fec59de64869f6ef42d92d3",
+    "memory_effect_cli.py": "1c8cca0a206413722a4fa902f69cd454dca9b56be0f6c0491bbe617eab6e8100",
+    "memory_effect_live.py": "f195332223f19f4aced4355451bf8fcf21eea4f85ed4d5614f26606f3e8c80ac",
+    "memory_pair_45.py": "4f1bc2f15b8a6f9cfc4f6df0e6232e88df5670780fbeb85549b6031e772e2900",
+    "platform/tracing.py": "d685566d3e9abeb3da6129b4438f554a112d1e380967fa8b73929f09efe11abf"
+  },
+  "project": "RepoMind",
+  "schedule": [
+    {
+      "case": "history-acceptance-path",
+      "category": "historical",
+      "order": [
+        "without_memory",
+        "with_memory"
+      ]
+    },
+    {
+      "case": "source-policy-fallback",
+      "category": "current_source",
+      "order": [
+        "with_memory",
+        "without_memory"
+      ]
+    },
+    {
+      "case": "control-elapsed-display",
+      "category": "no_memory",
+      "order": [
+        "without_memory",
+        "with_memory"
+      ]
+    }
+  ],
+  "schema": 1,
+  "service": {
+    "automatic_retry": false,
+    "blank_corrections_per_arm": 1,
+    "endpoint": "https://api.deepseek.com/chat/completions",
+    "input_tokens": "Unknown until actual usage; character bounds are not Token counts.",
+    "max_completion_tokens": 2048,
+    "max_context_chars_per_request": 24000,
+    "max_output_tokens_total": 73728,
+    "max_request_bytes": 120000,
+    "max_requests_per_arm": 6,
+    "max_requests_total": 36,
+    "max_response_bytes": 1000000,
+    "model": "deepseek-flash",
+    "request_timeout_seconds": 60,
+    "temperature": 0,
+    "thinking": "disabled",
+    "wall_seconds_per_arm": 300
+  },
+  "source_version": "v4.4.2",
+  "stage_goal": "V4.5 多任务真实记忆效果验证",
+  "verdict": "Compare strict finish, independent checks passed, and total input plus output Token. All nonnegative with one improvement means improved, all zero equal, all nonpositive with one regression decreased, opposite signs mixed. Unknown usage, incomplete or incompatible pair, or empty-memory control means inconclusive."
+}

@@ -1,0 +1,42 @@
+{
+  "cases": {
+    "control-elapsed-display": {
+      "approved_fact_keys": [],
+      "base_commit": "5fd9f2954ab2e3da5ee8e2f905253b77b35a2db2",
+      "source_paths": [
+        "src/repomind/web/tasks.py"
+      ]
+    },
+    "history-acceptance-path": {
+      "approved_fact_keys": [
+        [
+          "codex",
+          "v4_acceptance_path"
+        ]
+      ],
+      "base_commit": "5fd9f2954ab2e3da5ee8e2f905253b77b35a2db2",
+      "source_paths": [
+        "reports/v4.0/acceptance.json",
+        "src/repomind/codex_cli.py"
+      ]
+    },
+    "source-policy-fallback": {
+      "approved_fact_keys": [
+        [
+          "harness",
+          "recovery_acceptance_recommendation"
+        ]
+      ],
+      "base_commit": "5fd9f2954ab2e3da5ee8e2f905253b77b35a2db2",
+      "source_paths": [
+        "src/repomind/harness/policy.py",
+        "src/repomind/harness/experiment.py",
+        "reports/v3-recovery/acceptance.json"
+      ]
+    }
+  },
+  "control_query": "elapsed_seconds elapsed duration hh mm ss display formatting floor finite",
+  "control_recalled_facts": 0,
+  "selection_scope": "RepoMind reviewed pilot ledger, read-only; selected exact related subject/field keys",
+  "stage_goal": "V4.5 多任务真实记忆效果验证"
+}
