@@ -1,0 +1,18 @@
+{
+  "actual_model_requests": 0,
+  "approved_review_sha256": "4e9243fb97e1ee865ce183e5fc68ebad7b6bdd52ae6fd09fbdd796f5293a1bc0",
+  "authorized_suite_runs_remaining": 1,
+  "checked_at": "2026-11-19T06:00:53.614448+00:00",
+  "diagnosis": [
+    "Linux engine named pipe missing before Docker Desktop start.",
+    "Docker Desktop 4.79.0 startup failed to remove the dockerInference runtime endpoint.",
+    "Stopped Docker and renamed its run directory after checking that it held only runtime sockets.",
+    "Subsequent startup failed to remove docker-secrets-engine/engine.sock.",
+    "Docker Desktop and its WSL distribution were confirmed stopped. The Windows filesystem refused both a directory rename and an exact socket rename."
+  ],
+  "live_run_directory_created": false,
+  "required_evidence": "Frozen image is available in the local Linux engine and runtime profile passes.",
+  "retained_backup": "%LOCALAPPDATA%/Docker/run.repomind-backup-20261119-135735",
+  "stage_goal": "Check the frozen Docker engine before the authorized first V4.5 live run",
+  "status": "blocked_before_live_run"
+}

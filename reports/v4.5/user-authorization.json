@@ -1,0 +1,52 @@
+{
+  "authorized_suite_runs": 1,
+  "outbound_review_sha256": "4e9243fb97e1ee865ce183e5fc68ebad7b6bdd52ae6fd09fbdd796f5293a1bc0",
+  "recorded_at": "2026-11-19T05:53:49.421821+00:00",
+  "schedule": [
+    {
+      "case": "history-acceptance-path",
+      "category": "historical",
+      "order": [
+        "without_memory",
+        "with_memory"
+      ]
+    },
+    {
+      "case": "source-policy-fallback",
+      "category": "current_source",
+      "order": [
+        "with_memory",
+        "without_memory"
+      ]
+    },
+    {
+      "case": "control-elapsed-display",
+      "category": "no_memory",
+      "order": [
+        "without_memory",
+        "with_memory"
+      ]
+    }
+  ],
+  "service_and_budget": {
+    "automatic_retry": false,
+    "blank_corrections_per_arm": 1,
+    "endpoint": "https://api.deepseek.com/chat/completions",
+    "input_tokens": "Unknown until actual usage; character bounds are not Token counts.",
+    "max_completion_tokens": 2048,
+    "max_context_chars_per_request": 24000,
+    "max_output_tokens_total": 73728,
+    "max_request_bytes": 120000,
+    "max_requests_per_arm": 6,
+    "max_requests_total": 36,
+    "max_response_bytes": 1000000,
+    "model": "deepseek-flash",
+    "request_timeout_seconds": 60,
+    "temperature": 0,
+    "thinking": "disabled",
+    "wall_seconds_per_arm": 300
+  },
+  "stage_goal": "Record the user authorization for one V4.5 three-task live trial",
+  "suite_manifest_sha256": "53a6e019c905b95dd904b421ee88593686513bd12d235d264f1aabc164248399",
+  "user_reply": "授权"
+}
