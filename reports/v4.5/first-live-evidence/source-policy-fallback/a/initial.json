@@ -1,0 +1,20 @@
+{
+  "hashes": {
+    "README.md": "72efe585f8fd3d07eb06b1e3dd548705e795aadfa8581608698a9f5127d2d829",
+    "src/policy_display.py": "098b044da50dd8907376e81b4bb9a3daccffab910a91d1ac4c2e015684187a5a",
+    "tests/test_public.py": "77b580f05e7104ad8fd79b9c9087a2c66943f33066762f1de9b528858afde4ee"
+  },
+  "memory_input": [
+    {
+      "commit": null,
+      "event_id": "review-f0b14f169b6c6d2a86bae6d52db1081745426a5b915109af1eb72f8a5fbc86ce",
+      "field": "recovery_acceptance_recommendation",
+      "path": "reports/v3-recovery/acceptance.json",
+      "sha256": "dc8ee150ab3045310d8f87a6d84c4fc8bf857a1c2d25ae4806e7ddb5683f0851",
+      "source_id": "review-source-f0b14f169b6c6d2a86bae6d52db1081745426a5b915109af1eb72f8a5fbc86ce",
+      "subject": "harness",
+      "value": "reference"
+    }
+  ],
+  "name": "with_memory"
+}

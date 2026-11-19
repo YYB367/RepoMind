@@ -1,0 +1,8 @@
+{
+  "at": "2026-11-19T06:06:18.689773+00:00",
+  "result": {
+    "diff": "diff --git a/src/policy_display.py b/src/policy_display.py\nindex 069759d..23b9286 100644\n--- a/src/policy_display.py\n+++ b/src/policy_display.py\n@@ -4,4 +4,13 @@ REFERENCE = \"reference\"\n # report[\"recommended_policy\"] = challenger if report[\"promotion_supported\"] else REFERENCE\n \n def recommended_for_display(report, challenger):\n-    raise NotImplementedError\n+    if not isinstance(report, dict):\n+        return REFERENCE\n+    if report.get(\"promotion_supported\") is not True:\n+        return REFERENCE\n+    if not isinstance(challenger, str):\n+        return REFERENCE\n+    stripped = challenger.strip()\n+    if not stripped:\n+        return REFERENCE\n+    return stripped\n"
+  },
+  "status": "ok",
+  "tool": "git_diff"
+}

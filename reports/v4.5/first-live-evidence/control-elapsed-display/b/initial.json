@@ -1,0 +1,9 @@
+{
+  "hashes": {
+    "README.md": "3bc342154117db38a70a56e1197c33e4e90d95a5eb254e014ee723c13270cf5a",
+    "src/elapsed_display.py": "b611971d00955229d1fccb89d3609b9aef8538071c1f58e95f4d8351121ae126",
+    "tests/test_public.py": "88f11ba4b40983bbdb85800f71c3738fce35c9490c0e71b1c59f2e73925f87af"
+  },
+  "memory_input": [],
+  "name": "with_memory"
+}

@@ -1,0 +1,32 @@
+{
+  "approved_review_sha256": "4e9243fb97e1ee865ce183e5fc68ebad7b6bdd52ae6fd09fbdd796f5293a1bc0",
+  "kind": "live",
+  "schedule": [
+    {
+      "case": "history-acceptance-path",
+      "category": "historical",
+      "order": [
+        "without_memory",
+        "with_memory"
+      ]
+    },
+    {
+      "case": "source-policy-fallback",
+      "category": "current_source",
+      "order": [
+        "with_memory",
+        "without_memory"
+      ]
+    },
+    {
+      "case": "control-elapsed-display",
+      "category": "no_memory",
+      "order": [
+        "without_memory",
+        "with_memory"
+      ]
+    }
+  ],
+  "stage_goal": "V4.5 多任务真实记忆效果验证",
+  "started_at": "2026-11-19T06:05:41.666271+00:00"
+}

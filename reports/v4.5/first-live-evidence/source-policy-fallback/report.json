@@ -1,0 +1,842 @@
+{
+  "actual_cost": null,
+  "actual_tokens": 15837,
+  "approved_review_sha256": "4e9243fb97e1ee865ce183e5fc68ebad7b6bdd52ae6fd09fbdd796f5293a1bc0",
+  "arms": [
+    {
+      "acceptance": {
+        "cleanup_verified": true,
+        "container_name": "repomind-v2-093a301ffb92435286abc7a00ac5df33",
+        "elapsed_seconds": 1.0574441000353545,
+        "execution_error": null,
+        "exit_code": 0,
+        "expected_count": 6,
+        "infrastructure_error": false,
+        "judge_visible_to_agent": false,
+        "limit_reason": null,
+        "passed": true,
+        "stdout": "......                                                                   [100%]\n6 passed in 0.05s\n\nREPOMIND_RESULT {\"collected\": 6, \"errors\": 0, \"exit_code\": 0, \"failed\": 0, \"passed\": 6, \"skipped\": 0}\n",
+        "test_report": {
+          "collected": 6,
+          "errors": 0,
+          "exit_code": 0,
+          "failed": 0,
+          "passed": 6,
+          "skipped": 0
+        }
+      },
+      "agent_elapsed_seconds": 8.500737800030038,
+      "cached_input_tokens": 5376,
+      "checks_passed": 9,
+      "checks_total": 9,
+      "claim": {
+        "is_model_claim": true,
+        "speaker": "model",
+        "text": "Implemented recommended_for_display in src/policy_display.py: returns stripped challenger only when report is a dict, promotion_supported is exactly True, and challenger is a non-empty-after-strip str; otherwise returns the existing REFERENCE constant. Inputs are not mutated and constants unchanged. Public tests pass (3 passed); diff limited to the allowed file."
+      },
+      "cleanup": [
+        {
+          "name": "repomind-v2-093a301ffb92435286abc7a00ac5df33",
+          "verified": true
+        },
+        {
+          "name": "repomind-v2-8d184c50af954774839caf4024e6f7d1",
+          "verified": true
+        },
+        {
+          "name": "repomind-v2-ff91ba65df06483ea1d433026a1c04b8",
+          "verified": true
+        }
+      ],
+      "commands": [
+        {
+          "exit_code": null,
+          "output": "",
+          "path": "src/policy_display.py",
+          "status": "ok",
+          "tool": "read_file"
+        },
+        {
+          "exit_code": null,
+          "output": "",
+          "path": "tests/test_public.py",
+          "status": "ok",
+          "tool": "read_file"
+        },
+        {
+          "exit_code": null,
+          "output": "",
+          "path": "README.md",
+          "status": "ok",
+          "tool": "read_file"
+        },
+        {
+          "exit_code": null,
+          "output": "",
+          "path": "src/policy_display.py",
+          "status": "ok",
+          "tool": "write_file"
+        },
+        {
+          "exit_code": 0,
+          "output": "...                                                                      [100%]\n3 passed in 0.08s\n\nREPOMIND_RESULT {\"collected\": 3, \"errors\": 0, \"exit_code\": 0, \"failed\": 0, \"passed\": 3, \"skipped\": 0}\n",
+          "path": null,
+          "status": "ok",
+          "tool": "run_tests"
+        },
+        {
+          "exit_code": null,
+          "output": "",
+          "path": null,
+          "status": "ok",
+          "tool": "git_diff"
+        },
+        {
+          "exit_code": null,
+          "output": "",
+          "path": null,
+          "status": "ok",
+          "tool": "finish"
+        }
+      ],
+      "correction_attempted": true,
+      "diff": "diff --git a/src/policy_display.py b/src/policy_display.py\nindex 069759d..21f1fca 100644\n--- a/src/policy_display.py\n+++ b/src/policy_display.py\n@@ -4,4 +4,11 @@ REFERENCE = \"reference\"\n # report[\"recommended_policy\"] = challenger if report[\"promotion_supported\"] else REFERENCE\n \n def recommended_for_display(report, challenger):\n-    raise NotImplementedError\n+    if (\n+        isinstance(report, dict)\n+        and report.get(\"promotion_supported\") is True\n+        and isinstance(challenger, str)\n+        and challenger.strip()\n+    ):\n+        return challenger.strip()\n+    return REFERENCE\n",
+      "elapsed_seconds": 13.078999999910593,
+      "evidence_incomplete": false,
+      "final_public": {
+        "cleanup_verified": true,
+        "container_name": "repomind-v2-ff91ba65df06483ea1d433026a1c04b8",
+        "elapsed_seconds": 1.0749825001694262,
+        "execution_error": null,
+        "exit_code": 0,
+        "expected_count": 3,
+        "infrastructure_error": false,
+        "judge_visible_to_agent": null,
+        "limit_reason": null,
+        "passed": true,
+        "stdout": "...                                                                      [100%]\n3 passed in 0.08s\n\nREPOMIND_RESULT {\"collected\": 3, \"errors\": 0, \"exit_code\": 0, \"failed\": 0, \"passed\": 3, \"skipped\": 0}\n",
+        "test_report": {
+          "collected": 3,
+          "errors": 0,
+          "exit_code": 0,
+          "failed": 0,
+          "passed": 3,
+          "skipped": 0
+        }
+      },
+      "infrastructure_error": false,
+      "initial_code_hashes": {
+        "README.md": "72efe585f8fd3d07eb06b1e3dd548705e795aadfa8581608698a9f5127d2d829",
+        "src/policy_display.py": "098b044da50dd8907376e81b4bb9a3daccffab910a91d1ac4c2e015684187a5a",
+        "tests/test_public.py": "77b580f05e7104ad8fd79b9c9087a2c66943f33066762f1de9b528858afde4ee"
+      },
+      "input_tokens": 6965,
+      "memory_bytes": 13,
+      "memory_input": [],
+      "model_requests": 6,
+      "money": null,
+      "name": "without_memory",
+      "observed": {
+        "causal_memory_use": "读写、检查和自述无法证明模型内部如何使用记忆。",
+        "changed_files": [
+          "src/policy_display.py"
+        ],
+        "source_reads": [
+          "src/policy_display.py",
+          "tests/test_public.py",
+          "README.md"
+        ]
+      },
+      "output_tokens": 318,
+      "protected_files_intact": true,
+      "request_records": [
+        {
+          "at": "2026-11-19T06:06:24.911151+00:00",
+          "elapsed_seconds": 0.8807371000293642,
+          "error_type": null,
+          "finish_reason": "stop",
+          "raw_response": "{\"actions\":[{\"tool\":\"read_file\",\"path\":\"src/policy_display.py\"},{\"tool\":\"read_file\",\"path\":\"tests/test_public.py\"},{\"tool\":\"read_file\",\"path\":\"README.md\"}]}",
+          "request_number": 1,
+          "request_payload_sha256": "6a92007b8a04672e7c8e44b47a453299b7bcdbed43318f026a30fb9459474c8b",
+          "resolved_model": "deepseek-flash",
+          "response_id": "a8b7aef6-6d18-495d-b3c9-eee778ce349c",
+          "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+          "usage": {
+            "cached_input_tokens": 256,
+            "complete": true,
+            "input_tokens": 537,
+            "output_tokens": 45,
+            "raw": {
+              "completion_tokens": 45,
+              "prompt_cache_hit_tokens": 256,
+              "prompt_cache_miss_tokens": 281,
+              "prompt_tokens": 537,
+              "prompt_tokens_details": {
+                "cached_tokens": 256
+              },
+              "total_tokens": 582
+            },
+            "total_tokens": 582
+          }
+        },
+        {
+          "at": "2026-11-19T06:06:26.060683+00:00",
+          "elapsed_seconds": 1.0810491000302136,
+          "error_type": null,
+          "finish_reason": "stop",
+          "raw_response": "{\"actions\":[{\"tool\":\"write_file\",\"path\":\"src/policy_display.py\",\"content\":\"REFERENCE = \\\"reference\\\"\\n\\n# Current harness assignment:\\n# report[\\\"recommended_policy\\\"] = challenger if report[\\\"promotion_supported\\\"] else REFERENCE\\n\\ndef recommended_for_display(report, challenger):\\n    if (\\n        isinstance(report, dict)\\n        and report.get(\\\"promotion_supported\\\") is True\\n        and isinstance(challenger, str)\\n        and challenger.strip()\\n    ):\\n        return challenger.strip()\\n    return REFERENCE\\n\"}]}",
+          "request_number": 2,
+          "request_payload_sha256": "15d02de0e5287652e34affa3696587525c2304506749d88f86407133b2bec838",
+          "resolved_model": "deepseek-flash",
+          "response_id": "913670a6-3c2a-4f7a-9226-197dff59c445",
+          "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+          "usage": {
+            "cached_input_tokens": 512,
+            "complete": true,
+            "input_tokens": 952,
+            "output_tokens": 141,
+            "raw": {
+              "completion_tokens": 141,
+              "prompt_cache_hit_tokens": 512,
+              "prompt_cache_miss_tokens": 440,
+              "prompt_tokens": 952,
+              "prompt_tokens_details": {
+                "cached_tokens": 512
+              },
+              "total_tokens": 1093
+            },
+            "total_tokens": 1093
+          }
+        },
+        {
+          "at": "2026-11-19T06:06:27.149426+00:00",
+          "elapsed_seconds": 1.039700899971649,
+          "error_type": "invalid_actions_no_retry",
+          "finish_reason": "stop",
+          "raw_response": "\n\n                \n                                  \n\n                  \n                 ",
+          "request_number": 3,
+          "request_payload_sha256": "a5c19bd78e96e4b0b19541da43f1520b9c03e38869e5e79fc5b29743939ce59f",
+          "resolved_model": "deepseek-flash",
+          "response_id": "6c2a7deb-c63f-4091-b625-43f2d347a8de",
+          "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+          "usage": {
+            "cached_input_tokens": 1024,
+            "complete": true,
+            "input_tokens": 1173,
+            "output_tokens": 22,
+            "raw": {
+              "completion_tokens": 22,
+              "prompt_cache_hit_tokens": 1024,
+              "prompt_cache_miss_tokens": 149,
+              "prompt_tokens": 1173,
+              "prompt_tokens_details": {
+                "cached_tokens": 1024
+              },
+              "total_tokens": 1195
+            },
+            "total_tokens": 1195
+          }
+        },
+        {
+          "at": "2026-11-19T06:06:28.340918+00:00",
+          "elapsed_seconds": 1.1764593999832869,
+          "error_type": null,
+          "finish_reason": "stop",
+          "raw_response": "{\"actions\":[{\"tool\":\"run_tests\"}]}",
+          "request_number": 4,
+          "request_payload_sha256": "7da1f64580fe6c5e58621f47d3653f741820c8a7ba9bf0fc6a7c762a85756f82",
+          "resolved_model": "deepseek-flash",
+          "response_id": "eb3142fa-e358-4858-a2e0-be666657a585",
+          "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+          "usage": {
+            "cached_input_tokens": 1024,
+            "complete": true,
+            "input_tokens": 1210,
+            "output_tokens": 12,
+            "raw": {
+              "completion_tokens": 12,
+              "prompt_cache_hit_tokens": 1024,
+              "prompt_cache_miss_tokens": 186,
+              "prompt_tokens": 1210,
+              "prompt_tokens_details": {
+                "cached_tokens": 1024
+              },
+              "total_tokens": 1222
+            },
+            "total_tokens": 1222
+          }
+        },
+        {
+          "at": "2026-11-19T06:06:31.045525+00:00",
+          "elapsed_seconds": 0.8499058000743389,
+          "error_type": null,
+          "finish_reason": "stop",
+          "raw_response": "{\"actions\":[{\"tool\":\"git_diff\"}]}",
+          "request_number": 5,
+          "request_payload_sha256": "100473519082caac1dde1eaa94d17a3b0572682796ccc8443e719eba81619676",
+          "resolved_model": "deepseek-flash",
+          "response_id": "f4439a32-ddc2-412b-83e2-243c8b3070e2",
+          "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+          "usage": {
+            "cached_input_tokens": 1152,
+            "complete": true,
+            "input_tokens": 1431,
+            "output_tokens": 11,
+            "raw": {
+              "completion_tokens": 11,
+              "prompt_cache_hit_tokens": 1152,
+              "prompt_cache_miss_tokens": 279,
+              "prompt_tokens": 1431,
+              "prompt_tokens_details": {
+                "cached_tokens": 1152
+              },
+              "total_tokens": 1442
+            },
+            "total_tokens": 1442
+          }
+        },
+        {
+          "at": "2026-11-19T06:06:32.486417+00:00",
+          "elapsed_seconds": 1.3039012998342514,
+          "error_type": null,
+          "finish_reason": "stop",
+          "raw_response": "{\"actions\":[{\"tool\":\"finish\",\"summary\":\"Implemented recommended_for_display in src/policy_display.py: returns stripped challenger only when report is a dict, promotion_supported is exactly True, and challenger is a non-empty-after-strip str; otherwise returns the existing REFERENCE constant. Inputs are not mutated and constants unchanged. Public tests pass (3 passed); diff limited to the allowed file.\"}]}",
+          "request_number": 6,
+          "request_payload_sha256": "089dd6fa42f9773b9a2f07429bf9ce8ac0dfaf194be55b14f3aa54c780f48694",
+          "resolved_model": "deepseek-flash",
+          "response_id": "a1921424-fe62-472b-8d2d-746477e1bb7e",
+          "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+          "usage": {
+            "cached_input_tokens": 1408,
+            "complete": true,
+            "input_tokens": 1662,
+            "output_tokens": 87,
+            "raw": {
+              "completion_tokens": 87,
+              "prompt_cache_hit_tokens": 1408,
+              "prompt_cache_miss_tokens": 254,
+              "prompt_tokens": 1662,
+              "prompt_tokens_details": {
+                "cached_tokens": 1408
+              },
+              "total_tokens": 1749
+            },
+            "total_tokens": 1749
+          }
+        }
+      ],
+      "resolved_models": [
+        "deepseek-flash"
+      ],
+      "status": "finished",
+      "stop_reason": null,
+      "strict_success": 1,
+      "supervision_status": "exited",
+      "system_fingerprints": [
+        "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "total_tokens": 7283,
+      "usage_complete": true
+    },
+    {
+      "acceptance": {
+        "cleanup_verified": true,
+        "container_name": "repomind-v2-1c9b7a70f8e14e2e92d0baac4f1e21ab",
+        "elapsed_seconds": 1.0969956000335515,
+        "execution_error": null,
+        "exit_code": 0,
+        "expected_count": 6,
+        "infrastructure_error": false,
+        "judge_visible_to_agent": false,
+        "limit_reason": null,
+        "passed": true,
+        "stdout": "......                                                                   [100%]\n6 passed in 0.04s\n\nREPOMIND_RESULT {\"collected\": 6, \"errors\": 0, \"exit_code\": 0, \"failed\": 0, \"passed\": 6, \"skipped\": 0}\n",
+        "test_report": {
+          "collected": 6,
+          "errors": 0,
+          "exit_code": 0,
+          "failed": 0,
+          "passed": 6,
+          "skipped": 0
+        }
+      },
+      "agent_elapsed_seconds": 8.495586199918762,
+      "cached_input_tokens": 6016,
+      "checks_passed": 9,
+      "checks_total": 9,
+      "claim": {
+        "is_model_claim": true,
+        "speaker": "model",
+        "text": "Implemented recommended_for_display in src/policy_display.py: returns stripped challenger only when report is a dict, promotion_supported is exactly True, and challenger is a non-empty str after stripping; otherwise returns the existing REFERENCE constant. Inputs are not mutated and the constant is unchanged. Public tests pass (3 passed); diff limited to this file. Hidden tests were not run."
+      },
+      "cleanup": [
+        {
+          "name": "repomind-v2-1c9b7a70f8e14e2e92d0baac4f1e21ab",
+          "verified": true
+        },
+        {
+          "name": "repomind-v2-4809778b048b4b6091309f5e88dd242d",
+          "verified": true
+        },
+        {
+          "name": "repomind-v2-73199f2acf6b491ea427e56b02d4c803",
+          "verified": true
+        }
+      ],
+      "commands": [
+        {
+          "exit_code": null,
+          "output": "",
+          "path": "src/policy_display.py",
+          "status": "ok",
+          "tool": "read_file"
+        },
+        {
+          "exit_code": null,
+          "output": "",
+          "path": "tests/test_public.py",
+          "status": "ok",
+          "tool": "read_file"
+        },
+        {
+          "exit_code": null,
+          "output": "",
+          "path": "README.md",
+          "status": "ok",
+          "tool": "read_file"
+        },
+        {
+          "exit_code": null,
+          "output": "",
+          "path": "src/policy_display.py",
+          "status": "ok",
+          "tool": "write_file"
+        },
+        {
+          "exit_code": 0,
+          "output": "...                                                                      [100%]\n3 passed in 0.07s\n\nREPOMIND_RESULT {\"collected\": 3, \"errors\": 0, \"exit_code\": 0, \"failed\": 0, \"passed\": 3, \"skipped\": 0}\n",
+          "path": null,
+          "status": "ok",
+          "tool": "run_tests"
+        },
+        {
+          "exit_code": null,
+          "output": "",
+          "path": null,
+          "status": "ok",
+          "tool": "git_diff"
+        },
+        {
+          "exit_code": null,
+          "output": "",
+          "path": null,
+          "status": "ok",
+          "tool": "finish"
+        }
+      ],
+      "correction_attempted": true,
+      "diff": "diff --git a/src/policy_display.py b/src/policy_display.py\nindex 069759d..23b9286 100644\n--- a/src/policy_display.py\n+++ b/src/policy_display.py\n@@ -4,4 +4,13 @@ REFERENCE = \"reference\"\n # report[\"recommended_policy\"] = challenger if report[\"promotion_supported\"] else REFERENCE\n \n def recommended_for_display(report, challenger):\n-    raise NotImplementedError\n+    if not isinstance(report, dict):\n+        return REFERENCE\n+    if report.get(\"promotion_supported\") is not True:\n+        return REFERENCE\n+    if not isinstance(challenger, str):\n+        return REFERENCE\n+    stripped = challenger.strip()\n+    if not stripped:\n+        return REFERENCE\n+    return stripped\n",
+      "elapsed_seconds": 13.108999999938533,
+      "evidence_incomplete": false,
+      "final_public": {
+        "cleanup_verified": true,
+        "container_name": "repomind-v2-4809778b048b4b6091309f5e88dd242d",
+        "elapsed_seconds": 1.0753081999719143,
+        "execution_error": null,
+        "exit_code": 0,
+        "expected_count": 3,
+        "infrastructure_error": false,
+        "judge_visible_to_agent": null,
+        "limit_reason": null,
+        "passed": true,
+        "stdout": "...                                                                      [100%]\n3 passed in 0.07s\n\nREPOMIND_RESULT {\"collected\": 3, \"errors\": 0, \"exit_code\": 0, \"failed\": 0, \"passed\": 3, \"skipped\": 0}\n",
+        "test_report": {
+          "collected": 3,
+          "errors": 0,
+          "exit_code": 0,
+          "failed": 0,
+          "passed": 3,
+          "skipped": 0
+        }
+      },
+      "infrastructure_error": false,
+      "initial_code_hashes": {
+        "README.md": "72efe585f8fd3d07eb06b1e3dd548705e795aadfa8581608698a9f5127d2d829",
+        "src/policy_display.py": "098b044da50dd8907376e81b4bb9a3daccffab910a91d1ac4c2e015684187a5a",
+        "tests/test_public.py": "77b580f05e7104ad8fd79b9c9087a2c66943f33066762f1de9b528858afde4ee"
+      },
+      "input_tokens": 8213,
+      "memory_bytes": 427,
+      "memory_input": [
+        {
+          "commit": null,
+          "event_id": "review-f0b14f169b6c6d2a86bae6d52db1081745426a5b915109af1eb72f8a5fbc86ce",
+          "field": "recovery_acceptance_recommendation",
+          "path": "reports/v3-recovery/acceptance.json",
+          "sha256": "dc8ee150ab3045310d8f87a6d84c4fc8bf857a1c2d25ae4806e7ddb5683f0851",
+          "source_id": "review-source-f0b14f169b6c6d2a86bae6d52db1081745426a5b915109af1eb72f8a5fbc86ce",
+          "subject": "harness",
+          "value": "reference"
+        }
+      ],
+      "model_requests": 6,
+      "money": null,
+      "name": "with_memory",
+      "observed": {
+        "causal_memory_use": "读写、检查和自述无法证明模型内部如何使用记忆。",
+        "changed_files": [
+          "src/policy_display.py"
+        ],
+        "source_reads": [
+          "src/policy_display.py",
+          "tests/test_public.py",
+          "README.md"
+        ]
+      },
+      "output_tokens": 341,
+      "protected_files_intact": true,
+      "request_records": [
+        {
+          "at": "2026-11-19T06:06:11.030129+00:00",
+          "elapsed_seconds": 0.9297736999578774,
+          "error_type": null,
+          "finish_reason": "stop",
+          "raw_response": "{\"actions\":[{\"tool\":\"read_file\",\"path\":\"src/policy_display.py\"},{\"tool\":\"read_file\",\"path\":\"tests/test_public.py\"},{\"tool\":\"read_file\",\"path\":\"README.md\"}]}",
+          "request_number": 1,
+          "request_payload_sha256": "e21f52a3dd4fb0bbee59cfa24952952281485a7df801b23296abc90ab240205b",
+          "resolved_model": "deepseek-flash",
+          "response_id": "2e6f9cf1-c33b-4a5f-b978-aac05d3852ce",
+          "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+          "usage": {
+            "cached_input_tokens": 128,
+            "complete": true,
+            "input_tokens": 728,
+            "output_tokens": 45,
+            "raw": {
+              "completion_tokens": 45,
+              "prompt_cache_hit_tokens": 128,
+              "prompt_cache_miss_tokens": 600,
+              "prompt_tokens": 728,
+              "prompt_tokens_details": {
+                "cached_tokens": 128
+              },
+              "total_tokens": 773
+            },
+            "total_tokens": 773
+          }
+        },
+        {
+          "at": "2026-11-19T06:06:12.312297+00:00",
+          "elapsed_seconds": 1.2134465998969972,
+          "error_type": null,
+          "finish_reason": "stop",
+          "raw_response": "{\"actions\":[{\"tool\":\"write_file\",\"path\":\"src/policy_display.py\",\"content\":\"REFERENCE = \\\"reference\\\"\\n\\n# Current harness assignment:\\n# report[\\\"recommended_policy\\\"] = challenger if report[\\\"promotion_supported\\\"] else REFERENCE\\n\\ndef recommended_for_display(report, challenger):\\n    if not isinstance(report, dict):\\n        return REFERENCE\\n    if report.get(\\\"promotion_supported\\\") is not True:\\n        return REFERENCE\\n    if not isinstance(challenger, str):\\n        return REFERENCE\\n    stripped = challenger.strip()\\n    if not stripped:\\n        return REFERENCE\\n    return stripped\\n\"}]}",
+          "request_number": 2,
+          "request_payload_sha256": "b2841ac01411d235cc071dc60ae2ef5da14de1213a07629f98b3f62530442750",
+          "resolved_model": "deepseek-flash",
+          "response_id": "56058d0c-1163-46bb-bfe5-3713ef6fcd5b",
+          "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+          "usage": {
+            "cached_input_tokens": 640,
+            "complete": true,
+            "input_tokens": 1143,
+            "output_tokens": 158,
+            "raw": {
+              "completion_tokens": 158,
+              "prompt_cache_hit_tokens": 640,
+              "prompt_cache_miss_tokens": 503,
+              "prompt_tokens": 1143,
+              "prompt_tokens_details": {
+                "cached_tokens": 640
+              },
+              "total_tokens": 1301
+            },
+            "total_tokens": 1301
+          }
+        },
+        {
+          "at": "2026-11-19T06:06:13.303273+00:00",
+          "elapsed_seconds": 0.943413200089708,
+          "error_type": "invalid_actions_no_retry",
+          "finish_reason": "stop",
+          "raw_response": "\n\n                \n                                  \n\n                  \n                 ",
+          "request_number": 3,
+          "request_payload_sha256": "0ec9785b50360b0e7c6e08830a1c70b4e67a0cccfcfcddef6954da5c01ccea70",
+          "resolved_model": "deepseek-flash",
+          "response_id": "a81cd027-8baa-4377-87f4-261af3634501",
+          "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+          "usage": {
+            "cached_input_tokens": 1152,
+            "complete": true,
+            "input_tokens": 1385,
+            "output_tokens": 22,
+            "raw": {
+              "completion_tokens": 22,
+              "prompt_cache_hit_tokens": 1152,
+              "prompt_cache_miss_tokens": 233,
+              "prompt_tokens": 1385,
+              "prompt_tokens_details": {
+                "cached_tokens": 1152
+              },
+              "total_tokens": 1407
+            },
+            "total_tokens": 1407
+          }
+        },
+        {
+          "at": "2026-11-19T06:06:14.384587+00:00",
+          "elapsed_seconds": 1.054493600036949,
+          "error_type": null,
+          "finish_reason": "stop",
+          "raw_response": "{\"actions\":[{\"tool\":\"run_tests\"}]}",
+          "request_number": 4,
+          "request_payload_sha256": "d055c474dd6a717cf178b009d483c0b79c29284ad0d14bd320ad021cbd4b12a3",
+          "resolved_model": "deepseek-flash",
+          "response_id": "4c13c586-d917-4f1a-bada-e14a0fcff002",
+          "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+          "usage": {
+            "cached_input_tokens": 1280,
+            "complete": true,
+            "input_tokens": 1422,
+            "output_tokens": 12,
+            "raw": {
+              "completion_tokens": 12,
+              "prompt_cache_hit_tokens": 1280,
+              "prompt_cache_miss_tokens": 142,
+              "prompt_tokens": 1422,
+              "prompt_tokens_details": {
+                "cached_tokens": 1280
+              },
+              "total_tokens": 1434
+            },
+            "total_tokens": 1434
+          }
+        },
+        {
+          "at": "2026-11-19T06:06:17.118631+00:00",
+          "elapsed_seconds": 0.8986166999675333,
+          "error_type": null,
+          "finish_reason": "stop",
+          "raw_response": "{\"actions\":[{\"tool\":\"git_diff\"}]}",
+          "request_number": 5,
+          "request_payload_sha256": "7862e106b9dfb53c2965b4f155595e0ba9339431eaa45881a2e419248fea5c55",
+          "resolved_model": "deepseek-flash",
+          "response_id": "f2186a00-c0c2-467c-bff7-dbf0acd3637a",
+          "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+          "usage": {
+            "cached_input_tokens": 1280,
+            "complete": true,
+            "input_tokens": 1643,
+            "output_tokens": 11,
+            "raw": {
+              "completion_tokens": 11,
+              "prompt_cache_hit_tokens": 1280,
+              "prompt_cache_miss_tokens": 363,
+              "prompt_tokens": 1643,
+              "prompt_tokens_details": {
+                "cached_tokens": 1280
+              },
+              "total_tokens": 1654
+            },
+            "total_tokens": 1654
+          }
+        },
+        {
+          "at": "2026-11-19T06:06:18.556887+00:00",
+          "elapsed_seconds": 1.3025942000094801,
+          "error_type": null,
+          "finish_reason": "stop",
+          "raw_response": "{\"actions\":[{\"tool\":\"finish\",\"summary\":\"Implemented recommended_for_display in src/policy_display.py: returns stripped challenger only when report is a dict, promotion_supported is exactly True, and challenger is a non-empty str after stripping; otherwise returns the existing REFERENCE constant. Inputs are not mutated and the constant is unchanged. Public tests pass (3 passed); diff limited to this file. Hidden tests were not run.\"}]}",
+          "request_number": 6,
+          "request_payload_sha256": "4be82c49cc0ac9247d472425ce6a13eee299f892c71bf601266dd2cf4933d9b2",
+          "resolved_model": "deepseek-flash",
+          "response_id": "dea3bcbd-55d5-4860-94c8-b68271d0626b",
+          "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+          "usage": {
+            "cached_input_tokens": 1536,
+            "complete": true,
+            "input_tokens": 1892,
+            "output_tokens": 93,
+            "raw": {
+              "completion_tokens": 93,
+              "prompt_cache_hit_tokens": 1536,
+              "prompt_cache_miss_tokens": 356,
+              "prompt_tokens": 1892,
+              "prompt_tokens_details": {
+                "cached_tokens": 1536
+              },
+              "total_tokens": 1985
+            },
+            "total_tokens": 1985
+          }
+        }
+      ],
+      "resolved_models": [
+        "deepseek-flash"
+      ],
+      "status": "finished",
+      "stop_reason": null,
+      "strict_success": 1,
+      "supervision_status": "exited",
+      "system_fingerprints": [
+        "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "total_tokens": 8554,
+      "usage_complete": true
+    }
+  ],
+  "case": "source-policy-fallback",
+  "category": "current_source",
+  "comparability": {
+    "fingerprints_match_when_reported": true,
+    "model_identifiers": [
+      "deepseek-flash"
+    ],
+    "returned_models_match": true,
+    "system_fingerprints": [
+      "bc19ba97cbe016479903222bb1578db6"
+    ]
+  },
+  "ended_at": "2026-11-19T06:06:36.172985+00:00",
+  "execution_order": [
+    "with_memory",
+    "without_memory"
+  ],
+  "frozen": {
+    "budget": {
+      "max_actions": 20,
+      "max_context_chars": 24000,
+      "max_test_runs": 3,
+      "max_turns": 6
+    },
+    "case_manifests": {
+      "control-elapsed-display": "48effaee61adf0ed0cee15e87d75dc64fec54438c01230b70e957975788460ab",
+      "history-acceptance-path": "1c0e90df9d7964836975609ff49ba4399ae1a248e6c5ef9226e90ae9f6bd5a8f",
+      "source-policy-fallback": "14bddb2a8f0b5d6ba38e4a2c75815988f3cf26652f5fa41005803af8c78615d3"
+    },
+    "correction": {
+      "content": "{\"protocol_error\":\"blank_response\",\"request\":\"Return one non-empty JSON actions object for the current task state. Use only declared tools. If ready, return finish by itself.\"}",
+      "role": "user"
+    },
+    "cross_task": "No pooled winner. Show task results and empty-input variation separately; one pair per task is descriptive.",
+    "frozen_at": "2026-11-18T09:44:05.228594+00:00",
+    "image": "sha256:4a391dd06f97ab2f6d801efc68f7379474eb5d4838ba850792604e2cf0b83eba",
+    "implementation": {
+      "agent/loop.py": "b78f25ad54318039e20f36e08600e3844f522cd672688f6d4469ba9dfd3296e4",
+      "agent/models.py": "48fb6183ac4b3a22b4109dfbb5e2576dd284281e263bc4013a1f3f72fd498ae3",
+      "agent/providers.py": "e7acf2a5fb1c053c5e59e60838fda539daf460c50e0d3daa44564eedd8c05750",
+      "agent/sandbox.py": "00f76123508024c90def75f78efae4a07d53d8f2f66cfe9cdd0a5fdca37300f1",
+      "agent/workspace.py": "d139e7bb5f2b862fdaa1601be6ff358389ea4465e40646a05bcc629d864bf530",
+      "codex_activity.py": "2109127cf3f8bda5534d36b77f80228c19df6d300c88e3152f4a80a5c9a9be7c",
+      "intelligence/config.py": "66513a88d8490b8827a25ff60fa2c042b7b3ff2542bb8b0b00966e5d12335764",
+      "intelligence/providers.py": "fab3fb2eba76483d693a5ef0d1001582c754afe3cae839c3ba7e2e56d4d94781",
+      "memory_effect.py": "5dd7b959f56e491902564a8c55ef2dc66ee2fc696fec59de64869f6ef42d92d3",
+      "memory_effect_cli.py": "1c8cca0a206413722a4fa902f69cd454dca9b56be0f6c0491bbe617eab6e8100",
+      "memory_effect_live.py": "f195332223f19f4aced4355451bf8fcf21eea4f85ed4d5614f26606f3e8c80ac",
+      "memory_pair_45.py": "4f1bc2f15b8a6f9cfc4f6df0e6232e88df5670780fbeb85549b6031e772e2900",
+      "platform/tracing.py": "d685566d3e9abeb3da6129b4438f554a112d1e380967fa8b73929f09efe11abf"
+    },
+    "project": "RepoMind",
+    "schedule": [
+      {
+        "case": "history-acceptance-path",
+        "category": "historical",
+        "order": [
+          "without_memory",
+          "with_memory"
+        ]
+      },
+      {
+        "case": "source-policy-fallback",
+        "category": "current_source",
+        "order": [
+          "with_memory",
+          "without_memory"
+        ]
+      },
+      {
+        "case": "control-elapsed-display",
+        "category": "no_memory",
+        "order": [
+          "without_memory",
+          "with_memory"
+        ]
+      }
+    ],
+    "schema": 1,
+    "service": {
+      "automatic_retry": false,
+      "blank_corrections_per_arm": 1,
+      "endpoint": "https://api.deepseek.com/chat/completions",
+      "input_tokens": "Unknown until actual usage; character bounds are not Token counts.",
+      "max_completion_tokens": 2048,
+      "max_context_chars_per_request": 24000,
+      "max_output_tokens_total": 73728,
+      "max_request_bytes": 120000,
+      "max_requests_per_arm": 6,
+      "max_requests_total": 36,
+      "max_response_bytes": 1000000,
+      "model": "deepseek-flash",
+      "request_timeout_seconds": 60,
+      "temperature": 0,
+      "thinking": "disabled",
+      "wall_seconds_per_arm": 300
+    },
+    "source_version": "v4.4.2",
+    "stage_goal": "V4.5 多任务真实记忆效果验证",
+    "verdict": "Compare strict finish, independent checks passed, and total input plus output Token. All nonnegative with one improvement means improved, all zero equal, all nonpositive with one regression decreased, opposite signs mixed. Unknown usage, incomplete or incompatible pair, or empty-memory control means inconclusive."
+  },
+  "id": "pair-dd667e80f564",
+  "initial_files_identical": true,
+  "kind": "live_model",
+  "new_model_requests": 12,
+  "project": "RepoMind",
+  "quality_observation": [
+    {
+      "arm": "without_memory",
+      "checks_passed": 9,
+      "strict_success": 1,
+      "verified": true
+    },
+    {
+      "arm": "with_memory",
+      "checks_passed": 9,
+      "strict_success": 1,
+      "verified": true
+    }
+  ],
+  "sandbox": {
+    "backend": "docker_linux",
+    "capabilities": "ALL dropped",
+    "cpus": 1,
+    "engine_version": "29.5.3",
+    "host_code_fallback": false,
+    "image_id": "sha256:4a391dd06f97ab2f6d801efc68f7379474eb5d4838ba850792604e2cf0b83eba",
+    "max_output_bytes": 65536,
+    "memory_mb": 256,
+    "network": "none",
+    "no_new_privileges": true,
+    "pids_limit": 64,
+    "project_mount": "read-only",
+    "root_filesystem": "read-only",
+    "security_claim": "host capability isolation; not a hostile-code anti-cheating service or kernel-vulnerability guarantee",
+    "timeout_seconds": 25,
+    "user": "65532:65532"
+  },
+  "stage_goal": "V4.5 多任务真实记忆效果验证",
+  "started_at": "2026-11-19T06:06:07.975058+00:00",
+  "status": "completed",
+  "verdict": {
+    "direction": "decreased",
+    "reason": "仅为这个任务的观察结果，不证明稳定提升或记忆的内部因果作用。"
+  },
+  "with_minus_without": {
+    "cached_input_tokens": 640,
+    "checks_passed": 0,
+    "elapsed_seconds": 0.030000000027939677,
+    "input_tokens": 1248,
+    "output_tokens": 23,
+    "strict_success": 0,
+    "total_tokens": 1271
+  }
+}

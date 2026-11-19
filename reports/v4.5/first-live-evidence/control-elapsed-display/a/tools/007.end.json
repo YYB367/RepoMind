@@ -1,0 +1,8 @@
+{
+  "at": "2026-11-19T06:06:44.862288+00:00",
+  "result": {
+    "diff": "diff --git a/src/elapsed_display.py b/src/elapsed_display.py\nindex 848a8c9..b14288e 100644\n--- a/src/elapsed_display.py\n+++ b/src/elapsed_display.py\n@@ -1,5 +1,27 @@\n-# Workbench producer in src/repomind/web/tasks.py:\n-# row['elapsed_seconds']=max(0,(datetime.fromisoformat(end)-datetime.fromisoformat(start)).total_seconds()) if start else 0\n+import math\n+\n \n def format_elapsed(seconds):\n-    raise NotImplementedError\n+    \"\"\"Format elapsed seconds as HH:MM:SS.\n+\n+    Accepts int or finite float (bool excluded). Negative, infinite, NaN,\n+    and other types return '--'. Fractional seconds are truncated.\n+    Hours are not reset per day and may exceed two digits.\n+    \"\"\"\n+    if isinstance(seconds, bool):\n+        return '--'\n+    if isinstance(seconds, int):\n+        value = seconds\n+    elif isinstance(seconds, float):\n+        if not math.isfinite(seconds):\n+            return '--'\n+        value = int(seconds)\n+    else:\n+        return '--'\n+\n+    if value < 0:\n+        return '--'\n+\n+    hours, remainder = divmod(value, 3600)\n+    minutes, secs = divmod(remainder, 60)\n+    return f\"{hours:02d}:{minutes:02d}:{secs:02d}\"\n"
+  },
+  "status": "ok",
+  "tool": "git_diff"
+}

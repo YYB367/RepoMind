@@ -1,0 +1,29 @@
+{
+  "at": "2026-11-19T06:06:02.978298+00:00",
+  "elapsed_seconds": 0.9251047000288963,
+  "error_type": null,
+  "finish_reason": "stop",
+  "raw_response": "{\"actions\":[{\"tool\":\"git_diff\"}]}",
+  "request_number": 3,
+  "request_payload_sha256": "262b887725d238abd2fd2e61f261e80362d965fa5ec39f28f41274fcb1eb82b9",
+  "resolved_model": "deepseek-flash",
+  "response_id": "d31b7da7-670e-4cac-abae-c5a87a039860",
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+  "usage": {
+    "cached_input_tokens": 1280,
+    "complete": true,
+    "input_tokens": 1689,
+    "output_tokens": 11,
+    "raw": {
+      "completion_tokens": 11,
+      "prompt_cache_hit_tokens": 1280,
+      "prompt_cache_miss_tokens": 409,
+      "prompt_tokens": 1689,
+      "prompt_tokens_details": {
+        "cached_tokens": 1280
+      },
+      "total_tokens": 1700
+    },
+    "total_tokens": 1700
+  }
+}

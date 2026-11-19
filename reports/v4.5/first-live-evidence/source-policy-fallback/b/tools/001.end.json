@@ -1,0 +1,15 @@
+{
+  "at": "2026-11-19T06:06:24.022648+00:00",
+  "result": {
+    "files": [
+      "README.md",
+      "src/policy_display.py",
+      "tests/test_public.py"
+    ],
+    "writable_paths": [
+      "src/policy_display.py"
+    ]
+  },
+  "status": "ok",
+  "tool": "list_files"
+}

@@ -1,0 +1,29 @@
+{
+  "at": "2026-11-19T06:06:24.911151+00:00",
+  "elapsed_seconds": 0.8807371000293642,
+  "error_type": null,
+  "finish_reason": "stop",
+  "raw_response": "{\"actions\":[{\"tool\":\"read_file\",\"path\":\"src/policy_display.py\"},{\"tool\":\"read_file\",\"path\":\"tests/test_public.py\"},{\"tool\":\"read_file\",\"path\":\"README.md\"}]}",
+  "request_number": 1,
+  "request_payload_sha256": "6a92007b8a04672e7c8e44b47a453299b7bcdbed43318f026a30fb9459474c8b",
+  "resolved_model": "deepseek-flash",
+  "response_id": "a8b7aef6-6d18-495d-b3c9-eee778ce349c",
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+  "usage": {
+    "cached_input_tokens": 256,
+    "complete": true,
+    "input_tokens": 537,
+    "output_tokens": 45,
+    "raw": {
+      "completion_tokens": 45,
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 281,
+      "prompt_tokens": 537,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "total_tokens": 582
+    },
+    "total_tokens": 582
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "at": "2026-11-19T06:06:48.867072+00:00",
+  "cleanup_verified": true,
+  "container_name": "repomind-v2-15707b8647a3494bb146759911c3ab7e",
+  "elapsed_seconds": 1.0538361999206245,
+  "execution_error": null,
+  "exit_code": 1,
+  "expected_count": 6,
+  "infrastructure_error": false,
+  "judge_visible_to_agent": false,
+  "limit_reason": null,
+  "passed": false,
+  "stdout": "...F..                                                                   [100%]\n=================================== FAILURES ===================================\n_________________________________ test_case_4 __________________________________\n/judge/test_acceptance.py:16: in test_case_4\n    assert format_elapsed(True) == '--' and format_elapsed(-0.1) == '--'\nE   AssertionError: assert ('--' == '--'\nE     \nE       -- and '00:00:00' == '--'\nE     \nE     - --\nE     + 00:00:00)\n=========================== short test summary info ============================\nFAILED ::test_case_4 - AssertionError: assert ('--' == '--'\n1 failed, 5 passed in 0.07s\n\nREPOMIND_RESULT {\"collected\": 6, \"errors\": 0, \"exit_code\": 1, \"failed\": 1, \"passed\": 5, \"skipped\": 0}\n",
+  "test_report": {
+    "collected": 6,
+    "errors": 0,
+    "exit_code": 1,
+    "failed": 1,
+    "passed": 5,
+    "skipped": 0
+  }
+}

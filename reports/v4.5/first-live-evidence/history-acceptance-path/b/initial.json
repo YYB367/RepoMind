@@ -1,0 +1,20 @@
+{
+  "hashes": {
+    "README.md": "755a8ab2e2c4826ee7a06584603d148d505817f073e50a1db459e3b95587f6c4",
+    "src/delivery_history.py": "4a4760b1e5f44311d301d87792707f679b384b4b0d9cdb996a381c5532902a6b",
+    "tests/test_public.py": "23d648b43d08413ada698e9e230cd4f53ab0729e90f821f1bd030cfe21ba3ee6"
+  },
+  "memory_input": [
+    {
+      "commit": "cd68c3b49c30826e6c7597f4deeea1fda5c0d753",
+      "event_id": "review-1a5daf93078df2a41b140a7b72277b4da8a4ca26621e14d0addbce2e7cbd5569",
+      "field": "v4_acceptance_path",
+      "path": "reports/v4.0/acceptance.json",
+      "sha256": "07229549458d817d302466d1ce8c0dd684ef4337f53bdf5950dfd3440b8c9811",
+      "source_id": "review-source-1a5daf93078df2a41b140a7b72277b4da8a4ca26621e14d0addbce2e7cbd5569",
+      "subject": "codex",
+      "value": "codex_exec_wrapper"
+    }
+  ],
+  "name": "with_memory"
+}

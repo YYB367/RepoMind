@@ -1,0 +1,8 @@
+{
+  "correction_request": 4,
+  "message": {
+    "content": "{\"protocol_error\":\"blank_response\",\"request\":\"Return one non-empty JSON actions object for the current task state. Use only declared tools. If ready, return finish by itself.\"}",
+    "role": "user"
+  },
+  "trigger_request": 3
+}

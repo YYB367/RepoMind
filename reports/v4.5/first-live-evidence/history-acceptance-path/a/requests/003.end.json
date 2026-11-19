@@ -1,0 +1,29 @@
+{
+  "at": "2026-11-19T06:05:49.363448+00:00",
+  "elapsed_seconds": 0.8335653999820352,
+  "error_type": "invalid_actions_no_retry",
+  "finish_reason": "stop",
+  "raw_response": "\n\n                \n                                 \n\n                  \n                 ",
+  "request_number": 3,
+  "request_payload_sha256": "bce2f168d714c3e235360e4ce92eaa5bc929320f2a29977b50eadae0e2e78243",
+  "resolved_model": "deepseek-flash",
+  "response_id": "93d1dd16-3585-4ec8-b845-64330f0d5518",
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+  "usage": {
+    "cached_input_tokens": 1024,
+    "complete": true,
+    "input_tokens": 1457,
+    "output_tokens": 21,
+    "raw": {
+      "completion_tokens": 21,
+      "prompt_cache_hit_tokens": 1024,
+      "prompt_cache_miss_tokens": 433,
+      "prompt_tokens": 1457,
+      "prompt_tokens_details": {
+        "cached_tokens": 1024
+      },
+      "total_tokens": 1478
+    },
+    "total_tokens": 1478
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "at": "2026-11-19T06:06:32.532176+00:00",
+  "result": [
+    "src/policy_display.py"
+  ],
+  "status": "ok",
+  "tool": "changed_files"
+}

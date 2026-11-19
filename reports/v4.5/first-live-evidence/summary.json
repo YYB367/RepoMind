@@ -1,0 +1,31 @@
+{
+  "actual_cost": null,
+  "cases": [
+    {
+      "case": "history-acceptance-path",
+      "direction": "improved",
+      "id": "pair-5b165c10779a",
+      "model_requests": 9,
+      "status": "completed"
+    },
+    {
+      "case": "source-policy-fallback",
+      "direction": "decreased",
+      "id": "pair-dd667e80f564",
+      "model_requests": 12,
+      "status": "completed"
+    },
+    {
+      "case": "control-elapsed-display",
+      "direction": "inconclusive",
+      "id": "pair-7340e925c721",
+      "model_requests": 10,
+      "status": "completed"
+    }
+  ],
+  "kind": "live",
+  "model_requests": 31,
+  "stage_goal": "V4.5 多任务真实记忆效果验证",
+  "status": "completed",
+  "unstarted": []
+}

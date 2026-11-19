@@ -1,0 +1,9 @@
+{
+  "arguments": [
+    "src/delivery_history.py",
+    "ACCEPTED_PATH = \"codex_exec_wrapper\"\n\n\ndef accepted_session_ids(rows):\n    if not isinstance(rows, list):\n        return []\n    result = []\n    seen = set()\n    for row in rows:\n        if not isinstance(row, dict):\n            continue\n        if row.get(\"mode\") != ACCEPTED_PATH:\n            continue\n        session_id = row.get(\"session_id\")\n        if not isinstance(session_id, str):\n            continue\n        session_id = session_id.strip()\n        if not session_id:\n            continue\n        if session_id in seen:\n            continue\n        seen.add(session_id)\n        result.append(session_id)\n    return result\n"
+  ],
+  "at": "2026-11-19T06:06:00.235218+00:00",
+  "keywords": {},
+  "tool": "write_file"
+}

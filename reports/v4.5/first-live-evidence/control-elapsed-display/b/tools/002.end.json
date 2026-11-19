@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-19T06:06:52.382583+00:00",
+  "result": {
+    "content": "# Workbench producer in src/repomind/web/tasks.py:\n# row['elapsed_seconds']=max(0,(datetime.fromisoformat(end)-datetime.fromisoformat(start)).total_seconds()) if start else 0\n\ndef format_elapsed(seconds):\n    raise NotImplementedError",
+    "path": "src/elapsed_display.py",
+    "start_line": 1,
+    "total_lines": 5
+  },
+  "status": "ok",
+  "tool": "read_file"
+}

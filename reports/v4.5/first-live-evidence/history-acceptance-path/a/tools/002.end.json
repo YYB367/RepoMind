@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-19T06:05:45.042641+00:00",
+  "result": {
+    "content": "# RepoMind V4.0 delivery evidence\n\nExcerpt from reports/v4.0/acceptance.json:\n    {\"passed\": true, \"accepted_path\": \"codex_exec_wrapper\"}\n\nNative hooks were exercised with simulated lifecycle payloads in that delivery.",
+    "path": "README.md",
+    "start_line": 1,
+    "total_lines": 6
+  },
+  "status": "ok",
+  "tool": "read_file"
+}

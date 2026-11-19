@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-19T06:05:58.726078+00:00",
+  "result": {
+    "content": "import sys\nsys.path.insert(0, \"/workspace/src\")\nfrom delivery_history import accepted_session_ids\n\n\ndef test_case_1():\n    assert accepted_session_ids([]) == []\n\ndef test_case_2():\n    assert accepted_session_ids(None) == []\n\ndef test_case_3():\n    assert accepted_session_ids([{}, 4, {'mode':'native_hook','session_id':'n'}]) == []",
+    "path": "tests/test_public.py",
+    "start_line": 1,
+    "total_lines": 13
+  },
+  "status": "ok",
+  "tool": "read_file"
+}

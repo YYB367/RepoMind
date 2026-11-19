@@ -1,0 +1,232 @@
+{
+  "approved_review_sha256": "4e9243fb97e1ee865ce183e5fc68ebad7b6bdd52ae6fd09fbdd796f5293a1bc0",
+  "authorized_runs_used": 1,
+  "billed_amount": null,
+  "browser_verified": {
+    "all_three_real_reports": true,
+    "correction_and_outcome_visible": true
+  },
+  "cases": [
+    {
+      "arms": [
+        {
+          "agent_elapsed_seconds": 7.949263900052756,
+          "cached_input_tokens": 4352,
+          "checks_passed": 9,
+          "checks_total": 9,
+          "correction_attempted": true,
+          "elapsed_seconds": 12.734999999869615,
+          "input_tokens": 6205,
+          "model_requests": 5,
+          "name": "without_memory",
+          "output_tokens": 366,
+          "status": "finished",
+          "stop_reason": null,
+          "strict_success": 1,
+          "total_tokens": 6571
+        },
+        {
+          "agent_elapsed_seconds": 6.9627346999477595,
+          "cached_input_tokens": 3968,
+          "checks_passed": 9,
+          "checks_total": 9,
+          "correction_attempted": false,
+          "elapsed_seconds": 11.562999999849126,
+          "input_tokens": 5614,
+          "model_requests": 4,
+          "name": "with_memory",
+          "output_tokens": 346,
+          "status": "finished",
+          "stop_reason": null,
+          "strict_success": 1,
+          "total_tokens": 5960
+        }
+      ],
+      "case": "history-acceptance-path",
+      "category": "historical",
+      "direction": "improved",
+      "order": [
+        "without_memory",
+        "with_memory"
+      ],
+      "run": "pair-5b165c10779a",
+      "with_minus_without": {
+        "cached_input_tokens": -384,
+        "checks_passed": 0,
+        "elapsed_seconds": -1.172000000020489,
+        "input_tokens": -591,
+        "output_tokens": -20,
+        "strict_success": 0,
+        "total_tokens": -611
+      }
+    },
+    {
+      "arms": [
+        {
+          "agent_elapsed_seconds": 8.500737800030038,
+          "cached_input_tokens": 5376,
+          "checks_passed": 9,
+          "checks_total": 9,
+          "correction_attempted": true,
+          "elapsed_seconds": 13.078999999910593,
+          "input_tokens": 6965,
+          "model_requests": 6,
+          "name": "without_memory",
+          "output_tokens": 318,
+          "status": "finished",
+          "stop_reason": null,
+          "strict_success": 1,
+          "total_tokens": 7283
+        },
+        {
+          "agent_elapsed_seconds": 8.495586199918762,
+          "cached_input_tokens": 6016,
+          "checks_passed": 9,
+          "checks_total": 9,
+          "correction_attempted": true,
+          "elapsed_seconds": 13.108999999938533,
+          "input_tokens": 8213,
+          "model_requests": 6,
+          "name": "with_memory",
+          "output_tokens": 341,
+          "status": "finished",
+          "stop_reason": null,
+          "strict_success": 1,
+          "total_tokens": 8554
+        }
+      ],
+      "case": "source-policy-fallback",
+      "category": "current_source",
+      "direction": "decreased",
+      "order": [
+        "with_memory",
+        "without_memory"
+      ],
+      "run": "pair-dd667e80f564",
+      "with_minus_without": {
+        "cached_input_tokens": 640,
+        "checks_passed": 0,
+        "elapsed_seconds": 0.030000000027939677,
+        "input_tokens": 1248,
+        "output_tokens": 23,
+        "strict_success": 0,
+        "total_tokens": 1271
+      }
+    },
+    {
+      "arms": [
+        {
+          "agent_elapsed_seconds": 7.791519800201058,
+          "cached_input_tokens": 5632,
+          "checks_passed": 8,
+          "checks_total": 9,
+          "correction_attempted": true,
+          "elapsed_seconds": 12.327999999979511,
+          "input_tokens": 7581,
+          "model_requests": 6,
+          "name": "without_memory",
+          "output_tokens": 432,
+          "status": "finished",
+          "stop_reason": null,
+          "strict_success": 0,
+          "total_tokens": 8013
+        },
+        {
+          "agent_elapsed_seconds": 7.121553600067273,
+          "cached_input_tokens": 3583,
+          "checks_passed": 8,
+          "checks_total": 9,
+          "correction_attempted": false,
+          "elapsed_seconds": 11.5,
+          "input_tokens": 4698,
+          "model_requests": 4,
+          "name": "with_memory",
+          "output_tokens": 405,
+          "status": "finished",
+          "stop_reason": null,
+          "strict_success": 0,
+          "total_tokens": 5103
+        }
+      ],
+      "case": "control-elapsed-display",
+      "category": "no_memory",
+      "direction": "inconclusive",
+      "order": [
+        "without_memory",
+        "with_memory"
+      ],
+      "run": "pair-7340e925c721",
+      "with_minus_without": {
+        "cached_input_tokens": -2049,
+        "checks_passed": 0,
+        "elapsed_seconds": -0.8279999999795109,
+        "input_tokens": -2883,
+        "output_tokens": -27,
+        "strict_success": 0,
+        "total_tokens": -2910
+      }
+    }
+  ],
+  "corrections": [
+    {
+      "arm": "without_memory",
+      "case": "history-acceptance-path",
+      "corrected_response_valid": true,
+      "correction_request": 4,
+      "finished": true,
+      "trigger_request": 3
+    },
+    {
+      "arm": "with_memory",
+      "case": "source-policy-fallback",
+      "corrected_response_valid": true,
+      "correction_request": 4,
+      "finished": true,
+      "trigger_request": 3
+    },
+    {
+      "arm": "without_memory",
+      "case": "source-policy-fallback",
+      "corrected_response_valid": true,
+      "correction_request": 4,
+      "finished": true,
+      "trigger_request": 3
+    },
+    {
+      "arm": "without_memory",
+      "case": "control-elapsed-display",
+      "corrected_response_valid": true,
+      "correction_request": 4,
+      "finished": true,
+      "trigger_request": 3
+    }
+  ],
+  "docker_image": "sha256:4a391dd06f97ab2f6d801efc68f7379474eb5d4838ba850792604e2cf0b83eba",
+  "docker_linux_version": "29.5.3",
+  "independent_checks_passed": 52,
+  "limitations": [
+    "A single pair per task and fixed order within each task; no estimate of reproducibility or causal attribution.",
+    "The empty-memory control has byte-identical first requests and a 2910-Token spread.",
+    "A passing public run and a finish message still left negative fractions wrong in both control arms.",
+    "No account billing statement."
+  ],
+  "model": "deepseek-flash",
+  "offline_full_tests": 631,
+  "offline_report": "preflight.json",
+  "original_evidence_files": 299,
+  "paired_evidence_complete": true,
+  "recommendation": "Keep reference. Allow selective opt-in for decisions hard to locate in current source, with relevant confirmed memory and independent checks.",
+  "reruns": 0,
+  "stage_goal": "V4.5 verify bounded blank-response recovery and observe memory effects on three maintained-code tasks",
+  "status": "completed",
+  "stopped_this_stage": true,
+  "strict_completions": 4,
+  "unknown_request_usage_count": 0,
+  "usage": {
+    "cached_input_tokens": 28927,
+    "input_tokens": 39276,
+    "output_tokens": 2208,
+    "requests": 31,
+    "total_tokens": 41484
+  }
+}

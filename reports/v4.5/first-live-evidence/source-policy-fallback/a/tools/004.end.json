@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-19T06:06:11.087165+00:00",
+  "result": {
+    "content": "# RepoMind recovery policy display\n\nThe sample source carries the current rule from the harness.",
+    "path": "README.md",
+    "start_line": 1,
+    "total_lines": 3
+  },
+  "status": "ok",
+  "tool": "read_file"
+}

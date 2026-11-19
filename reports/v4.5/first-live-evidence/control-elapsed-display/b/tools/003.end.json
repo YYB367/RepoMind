@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-19T06:06:52.403116+00:00",
+  "result": {
+    "content": "import sys\nsys.path.insert(0, \"/workspace/src\")\nfrom elapsed_display import format_elapsed\n\n\ndef test_case_1():\n    assert format_elapsed(0) == '00:00:00'\n\ndef test_case_2():\n    assert format_elapsed(3661) == '01:01:01'\n\ndef test_case_3():\n    assert format_elapsed('23') == '--'",
+    "path": "tests/test_public.py",
+    "start_line": 1,
+    "total_lines": 13
+  },
+  "status": "ok",
+  "tool": "read_file"
+}

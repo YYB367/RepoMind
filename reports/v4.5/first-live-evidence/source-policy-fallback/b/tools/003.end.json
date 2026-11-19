@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-19T06:06:24.951229+00:00",
+  "result": {
+    "content": "import sys\nsys.path.insert(0, \"/workspace/src\")\nfrom policy_display import recommended_for_display\n\n\ndef test_case_1():\n    assert recommended_for_display({'promotion_supported':True},'strict_gate') == 'strict_gate'\n\ndef test_case_2():\n    assert isinstance(recommended_for_display({},'strict_gate'),str)\n\ndef test_case_3():\n    assert recommended_for_display({'promotion_supported':True},' gate ') == 'gate'",
+    "path": "tests/test_public.py",
+    "start_line": 1,
+    "total_lines": 13
+  },
+  "status": "ok",
+  "tool": "read_file"
+}

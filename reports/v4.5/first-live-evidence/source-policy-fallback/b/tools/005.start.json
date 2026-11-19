@@ -1,0 +1,9 @@
+{
+  "arguments": [
+    "src/policy_display.py",
+    "REFERENCE = \"reference\"\n\n# Current harness assignment:\n# report[\"recommended_policy\"] = challenger if report[\"promotion_supported\"] else REFERENCE\n\ndef recommended_for_display(report, challenger):\n    if (\n        isinstance(report, dict)\n        and report.get(\"promotion_supported\") is True\n        and isinstance(challenger, str)\n        and challenger.strip()\n    ):\n        return challenger.strip()\n    return REFERENCE\n"
+  ],
+  "at": "2026-11-19T06:06:26.064864+00:00",
+  "keywords": {},
+  "tool": "write_file"
+}

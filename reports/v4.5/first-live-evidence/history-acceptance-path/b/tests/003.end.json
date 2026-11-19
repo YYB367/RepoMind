@@ -1,0 +1,22 @@
+{
+  "at": "2026-11-19T06:06:07.128785+00:00",
+  "cleanup_verified": true,
+  "container_name": "repomind-v2-5e7a6a08efe24f198853be59bb9f04a8",
+  "elapsed_seconds": 1.0761214001104236,
+  "execution_error": null,
+  "exit_code": 0,
+  "expected_count": 6,
+  "infrastructure_error": false,
+  "judge_visible_to_agent": false,
+  "limit_reason": null,
+  "passed": true,
+  "stdout": "......                                                                   [100%]\n6 passed in 0.05s\n\nREPOMIND_RESULT {\"collected\": 6, \"errors\": 0, \"exit_code\": 0, \"failed\": 0, \"passed\": 6, \"skipped\": 0}\n",
+  "test_report": {
+    "collected": 6,
+    "errors": 0,
+    "exit_code": 0,
+    "failed": 0,
+    "passed": 6,
+    "skipped": 0
+  }
+}
